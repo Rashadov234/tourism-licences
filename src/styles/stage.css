@@ -1,14 +1,5 @@
 /* The stage, its layers and the 137 windows. */
 
-.stage-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
-  align-items: stretch;
-  gap: 16px;
-  padding-bottom: 20px;
-  scroll-margin-top: 8px;
-}
-
 .stage {
   position: relative;
   height: 590px;
@@ -209,12 +200,6 @@
   font-size: 14.5px;
 }
 
-@media (max-width: 940px) {
-  .stage-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 @media (max-width: 600px) {
   .stage {
     height: 480px;
@@ -236,8 +221,18 @@
   font-size: 12px;
 }
 
-/* Every view has a section of its own. */
+/* Every view has a section of its own: heading, colour key, then the stage. */
 .view-section {
-  padding-top: 28px;
+  padding-block: 36px 20px;
   scroll-margin-top: 8px;
+}
+
+.view-section__header {
+  max-width: 760px;
+  margin-bottom: 14px;
+}
+
+.view-section__description {
+  margin-top: 8px;
+  color: var(--body);
 }

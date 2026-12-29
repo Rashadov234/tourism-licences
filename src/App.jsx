@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import AboutData from './components/AboutData';
 import FilterBar from './components/FilterBar';
 import Hero from './components/Hero';
-import InfoPanel from './components/InfoPanel';
 import Registry from './components/Registry';
 import RoomDialog from './components/RoomDialog';
 import Stage from './components/Stage';
@@ -13,7 +12,7 @@ import { ESTABLISHMENTS, sortEstablishments } from './utils/establishments';
 const PAGE_SIZE = 12;
 const SHOW_MORE_STEP = 24;
 
-/** One view in a section of its own: colour key and filters, stage, panel. */
+/** One view in a section of its own: heading, colour key and filters, then the stage. */
 function ViewSection({ view, sectionRef, filters, liftFloor, onOpenRoom }) {
   return (
     <section
@@ -22,11 +21,12 @@ function ViewSection({ view, sectionRef, filters, liftFloor, onOpenRoom }) {
       className="container view-section"
       aria-label={VIEWS[view].title}
     >
+      <header className="view-section__header">
+        <h2 className="section-title">{VIEWS[view].title}</h2>
+        <p className="view-section__description">{VIEWS[view].description}</p>
+      </header>
       <FilterBar filters={filters} />
-      <div className="stage-layout">
-        <Stage view={view} filters={filters} liftFloor={liftFloor} onOpenRoom={onOpenRoom} />
-        <InfoPanel view={view} filters={filters} />
-      </div>
+      <Stage view={view} filters={filters} liftFloor={liftFloor} onOpenRoom={onOpenRoom} />
     </section>
   );
 }
@@ -98,7 +98,7 @@ export default function App() {
     openShortcut({ view: getViewForDimension(dimension), filters: { [dimension]: [value] } });
   };
 
-  // Scenes and panels toggle filters through this object.
+  // Scene labels and filter chips toggle filters through this object.
   const filterControls = { ...filters, toggle: toggleFilter };
 
   return (
