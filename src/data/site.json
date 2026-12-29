@@ -127,6 +127,10 @@
       "en": "Classification",
       "ar": "التصنيف"
     },
+    "sortGovernorate": {
+      "en": "Governorate",
+      "ar": "المحافظة"
+    },
     "sortLicenceNumber": {
       "en": "Licence no.",
       "ar": "رقم الرخصة"

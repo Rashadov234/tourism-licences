@@ -1,5 +1,5 @@
 import establishmentsData from '../data/establishments.json';
-import { CLASSIFICATION_KEYS, GOVERNORATES } from '../constants/categories';
+import { CLASSIFICATION_KEYS, getLabel, GOVERNORATES } from '../constants/categories';
 import { LANGUAGES } from '../i18n';
 
 /** Lower-cases text and unifies Arabic letter variants, so searches are forgiving. */
@@ -45,6 +45,20 @@ const getSortableNumber = ({ licenceNumber }) => Number(licenceNumber) || Infini
 const compareNumbers = (a, b) => (a === b ? 0 : a - b);
 
 /**
+ * Governorates A to Z by name in the reader's language, oldest licence first within each.
+ * Establishments with no known governorate come last.
+ */
+function compareByGovernorate(a, b, lang) {
+  const isUnknown = (establishment) => establishment.governorate === 'unspecified';
+  if (isUnknown(a) !== isUnknown(b)) return isUnknown(a) ? 1 : -1;
+  const byName = getLabel('governorate', a.governorate, lang).localeCompare(
+    getLabel('governorate', b.governorate, lang),
+    lang,
+  );
+  return byName || compareByDate(a, b);
+}
+
+/**
  * `label` is a key of the interface texts in src/i18n.js.
  * `compare(a, b, lang)`: names sort by the name shown in that language.
  */
@@ -61,6 +75,7 @@ export const SORT_OPTIONS = {
     compare: (a, b) =>
       CLASSIFICATION_KEYS.indexOf(a.classification) - CLASSIFICATION_KEYS.indexOf(b.classification),
   },
+  governorate: { label: 'sortGovernorate', compare: compareByGovernorate },
   licenceNumber: {
     label: 'sortLicenceNumber',
     compare: (a, b) => compareNumbers(getSortableNumber(a), getSortableNumber(b)),
