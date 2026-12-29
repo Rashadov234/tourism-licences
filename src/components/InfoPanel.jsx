@@ -1,25 +1,6 @@
 import { getLabel, GROUPS } from '../constants/categories';
-import { KEY_FIGURES } from '../constants/shortcuts';
 import { VIEWS } from '../constants/views';
 import { TOTAL } from '../utils/establishments';
-
-function KeyFigures({ onOpenShortcut }) {
-  return (
-    <div className="key-figures">
-      {KEY_FIGURES.map((figure) => (
-        <button
-          key={figure.value}
-          type="button"
-          className="key-figure"
-          onClick={() => onOpenShortcut(figure)}
-        >
-          <b className="key-figure__value">{figure.value}</b>
-          {figure.caption}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 function YearGrid({ years, filters }) {
   return (
@@ -77,15 +58,14 @@ function CategoryBars({ dimension, values, filters }) {
   );
 }
 
-function CategoryList({ view, filters, onOpenShortcut }) {
+function CategoryList({ view, filters }) {
   const { dimension, values } = VIEWS[view];
-  if (!dimension) return <KeyFigures onOpenShortcut={onOpenShortcut} />;
   if (dimension === 'year') return <YearGrid years={values} filters={filters} />;
   return <CategoryBars dimension={dimension} values={values} filters={filters} />;
 }
 
 /** The panel beside the stage: explains the view and lists its categories. */
-export default function InfoPanel({ view, filters, onOpenShortcut }) {
+export default function InfoPanel({ view, filters }) {
   const { title, description } = VIEWS[view];
 
   return (
@@ -93,7 +73,7 @@ export default function InfoPanel({ view, filters, onOpenShortcut }) {
       <h2 className="section-title info-panel__title">{title}</h2>
       <p className="info-panel__description">{description}</p>
 
-      <CategoryList view={view} filters={filters} onOpenShortcut={onOpenShortcut} />
+      <CategoryList view={view} filters={filters} />
 
       <div className="lit-count">
         <b className="lit-count__number">{filters.litEstablishments.length}</b>

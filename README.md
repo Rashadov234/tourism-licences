@@ -61,12 +61,11 @@ The filters are shared, so the same windows are lit in every section.
 | To change…                      | Edit                              |
 | ------------------------------- | --------------------------------- |
 | A title or description of a view | `src/constants/views.js`          |
-| The four cards at the top        | `src/constants/shortcuts.js`      |
+| The cards at the top             | `src/constants/shortcuts.js`      |
 | Colours                          | `src/styles/base.css`; window colours in `src/constants/categories.js` |
 | An establishment                 | `src/data/establishments.json`    |
 
-Three things are drawn for exactly today's data. If rows are added or removed, also update:
+Two things are written for exactly today's data. If rows are added or removed, also update:
 
-- the building grid in `receptionScene.jsx` (137 windows)
 - `windowPoints` in `lebanonMap.json`, one point per establishment outside Beirut
 - the numbers written in the texts in `src/constants` and `src/components/Hero.jsx`

@@ -145,17 +145,6 @@
   filter: brightness(1.12);
 }
 
-/* Reception: draws the cross of a window frame. */
-.stage--framed-windows .window::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(#fff, #fff) center / 1.5px 100% no-repeat,
-    linear-gradient(#fff, #fff) 0 42% / 100% 1.5px no-repeat;
-  opacity: 0.55;
-}
-
 /* ---------- Lift ---------- */
 
 .lift {

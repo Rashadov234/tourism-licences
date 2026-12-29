@@ -14,7 +14,7 @@ const PAGE_SIZE = 12;
 const SHOW_MORE_STEP = 24;
 
 /** One view in a section of its own: colour key and filters, stage, panel. */
-function ViewSection({ view, sectionRef, filters, liftFloor, onOpenRoom, onOpenShortcut }) {
+function ViewSection({ view, sectionRef, filters, liftFloor, onOpenRoom }) {
   return (
     <section
       id={view}
@@ -25,7 +25,7 @@ function ViewSection({ view, sectionRef, filters, liftFloor, onOpenRoom, onOpenS
       <FilterBar filters={filters} />
       <div className="stage-layout">
         <Stage view={view} filters={filters} liftFloor={liftFloor} onOpenRoom={onOpenRoom} />
-        <InfoPanel view={view} filters={filters} onOpenShortcut={onOpenShortcut} />
+        <InfoPanel view={view} filters={filters} />
       </div>
     </section>
   );
@@ -80,7 +80,7 @@ export default function App() {
   };
 
   // `scope` is the view whose stage holds the window; the registry passes none.
-  const openRoom = (establishment, originElement, scope = 'all') => {
+  const openRoom = (establishment, originElement, scope = null) => {
     // "Next door" walks through the lit windows, or all of them from an unlit one.
     const isLit = filters.litIds.has(establishment.id);
     const neighbours = isLit ? sortedEstablishments : ESTABLISHMENTS;
@@ -116,7 +116,6 @@ export default function App() {
             filters={filterControls}
             liftFloor={liftFloor}
             onOpenRoom={openRoom}
-            onOpenShortcut={openShortcut}
           />
         ))}
 

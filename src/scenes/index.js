@@ -1,4 +1,3 @@
-import { receptionScene } from './receptionScene';
 import { mapScene } from './mapScene';
 import { yearsScene } from './yearsScene';
 import { gradesScene } from './gradesScene';
@@ -14,7 +13,6 @@ import { typesScene } from './typesScene';
  * stageClass                        optional class that changes how the windows look
  */
 export const SCENES = {
-  all: receptionScene,
   map: mapScene,
   years: yearsScene,
   grades: gradesScene,

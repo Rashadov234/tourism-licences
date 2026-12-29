@@ -9,16 +9,10 @@ import {
  * The views, in page order. Each has a section of its own; the key is also the
  * section's id, so #map or #years links straight to it.
  *
- * dimension  the field this view groups and filters by (none for Reception)
+ * dimension  the field this view groups and filters by
  * values     every value of that dimension, in display order
  */
 export const VIEWS = {
-  all: {
-    name: 'Reception',
-    title: 'Reception',
-    description:
-      'One building, 137 windows, oldest licence at the top left. Click a figure to see which windows it means.',
-  },
   years: {
     name: 'Licences by year',
     title: 'Licences by year',
