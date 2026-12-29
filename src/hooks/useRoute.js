@@ -37,3 +37,15 @@ export function useRoute() {
 
   return { route, navigate };
 }
+
+/**
+ * Click handler for a plain link to a page: a normal click stays in the app,
+ * while a new tab or window still follows the real address.
+ */
+export function followLink(event, navigate, path) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+    return;
+  }
+  event.preventDefault();
+  navigate(path);
+}

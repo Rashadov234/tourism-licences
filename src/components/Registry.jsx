@@ -55,17 +55,19 @@ export default function Registry({
   onShowMore,
   onOpenRoom,
   onShowAll,
+  backLink,
 }) {
   const hiddenRows = establishments.length - visibleRows;
   const isFiltered = establishments.length !== TOTAL;
   const summary = !isFiltered
-      ? `All ${TOTAL} establishments. Click a row to see its details.`
-      : `${establishments.length} of ${TOTAL}, matching your filters and search.`;
+    ? `All ${TOTAL} establishments. Click a row to see its details.`
+    : `${establishments.length} of ${TOTAL}, matching your filters and search.`;
 
   return (
     <section className="registry">
       <div className="container">
-        <h2 className="section-title">The full registry</h2>
+        {backLink}
+        <h2 className="section-title registry__title">The full registry</h2>
         <p className="registry__summary">
           {summary}
           {isFiltered && (
@@ -101,11 +103,7 @@ export default function Registry({
         <div className="box registry__list">
           {establishments.length > 0 && <RegistryHeader />}
           {establishments.slice(0, visibleRows).map((establishment) => (
-            <RegistryRow
-              key={establishment.id}
-              establishment={establishment}
-              onOpen={onOpenRoom}
-            />
+            <RegistryRow key={establishment.id} establishment={establishment} onOpen={onOpenRoom} />
           ))}
           {establishments.length === 0 && (
             <p className="registry__empty">No establishment matches your filters and search.</p>

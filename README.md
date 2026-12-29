@@ -41,7 +41,7 @@ same fallback, or `/years` and `/registry` will give a 404 when opened directly.
 src/
   App.jsx        Page layout and the state shared between its parts
   data/          The registry and the map shapes (JSON)
-  constants/     Categories, views, story cards and key figures: most texts are here
+  constants/     Categories, views and pages: most texts are here
   scenes/        One file per view: where the windows go and what is drawn behind them
   components/    The parts of the page
   hooks/         Filters, stage size and the page route
@@ -65,8 +65,7 @@ The filters are shared, so the same windows are lit in every section.
 | To change…                      | Edit                              |
 | ------------------------------- | --------------------------------- |
 | A title or description of a view | `src/constants/views.js`          |
-| The pages and the top menu       | `src/constants/pages.js`          |
-| The cards at the top             | `src/constants/shortcuts.js`      |
+| The pages and their banner cards | `src/constants/pages.js`          |
 | Colours                          | `src/styles/base.css`; window colours in `src/constants/categories.js` |
 | An establishment                 | `src/data/establishments.json`    |
 

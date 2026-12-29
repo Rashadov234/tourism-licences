@@ -3,12 +3,12 @@ import FilterBar from './components/FilterBar';
 import Hero from './components/Hero';
 import Registry from './components/Registry';
 import RoomDialog from './components/RoomDialog';
-import SiteNav from './components/SiteNav';
 import Stage from './components/Stage';
+import TopStrip from './components/TopStrip';
 import { getPageForView, HOME_PATH, PAGES } from './constants/pages';
 import { getViewForDimension, VIEWS } from './constants/views';
 import { useFilters } from './hooks/useFilters';
-import { useRoute } from './hooks/useRoute';
+import { followLink, useRoute } from './hooks/useRoute';
 import { ESTABLISHMENTS, sortEstablishments } from './utils/establishments';
 
 const PAGE_SIZE = 12;
@@ -62,8 +62,7 @@ export default function App() {
 
   useEffect(() => {
     const { title } = PAGES[route.path];
-    document.title =
-      route.path === HOME_PATH ? title : `${title} · ${PAGES[HOME_PATH].title}`;
+    document.title = route.path === HOME_PATH ? title : `${title} · ${PAGES[HOME_PATH].title}`;
   }, [route.path]);
 
   const toggleFilter = (dimension, value) => {
@@ -103,11 +102,19 @@ export default function App() {
     const { establishment, neighbours, scope } = room;
     const { length } = neighbours;
     const nextIndex = (neighbours.indexOf(establishment) + step + length) % length;
-    showRoom({ establishment: neighbours[nextIndex], neighbours, originElement: null, scope });
+    showRoom({
+      establishment: neighbours[nextIndex],
+      neighbours,
+      originElement: null,
+      scope,
+    });
   };
 
   const openCategoryFromRoom = (dimension, value) => {
-    openShortcut({ view: getViewForDimension(dimension), filters: { [dimension]: [value] } });
+    openShortcut({
+      view: getViewForDimension(dimension),
+      filters: { [dimension]: [value] },
+    });
   };
 
   // Scene labels and filter chips toggle filters through this object.
@@ -127,8 +134,25 @@ export default function App() {
     />
   );
 
+  const backLink = (
+    <a
+      href={HOME_PATH}
+      className="back-link"
+      onClick={(event) => followLink(event, navigate, HOME_PATH)}
+    >
+      ← Back to the overview
+    </a>
+  );
+
   const renderPage = () => {
-    if (route.path === '/years') return renderSection('years');
+    if (route.path === '/years') {
+      return (
+        <>
+          <div className="container">{backLink}</div>
+          {renderSection('years')}
+        </>
+      );
+    }
 
     if (route.path === '/registry') {
       return (
@@ -145,13 +169,14 @@ export default function App() {
             filters.replace();
             setVisibleRows(PAGE_SIZE);
           }}
+          backLink={backLink}
         />
       );
     }
 
     return (
       <>
-        <Hero onOpenStory={openShortcut} />
+        <Hero onNavigate={navigate} />
         {renderSection('map')}
         <div className="container view-pair">
           {PAIRED_VIEWS.map((view) => renderSection(view, { isPaired: true }))}
@@ -162,7 +187,7 @@ export default function App() {
 
   return (
     <>
-      <SiteNav currentPath={route.path} onNavigate={navigate} />
+      <TopStrip />
       <main>{renderPage()}</main>
 
       <RoomDialog

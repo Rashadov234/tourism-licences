@@ -1,6 +1,10 @@
-import { STORIES } from '../constants/shortcuts';
+import { PAGES } from '../constants/pages';
+import { followLink } from '../hooks/useRoute';
 
-export default function Hero({ onOpenStory }) {
+const SUBPAGES = Object.entries(PAGES).filter(([, page]) => page.card);
+
+/** The overview's banner: the headline, then one card per subpage. */
+export default function Hero({ onNavigate }) {
   return (
     <header className="hero">
       <div className="container hero__inner">
@@ -12,21 +16,21 @@ export default function Hero({ onOpenStory }) {
           </p>
         </div>
 
-        <div className="hero__stories">
-          {STORIES.map((story) => (
-            <button
-              key={story.title}
-              type="button"
-              className="story-card"
-              style={{ '--card-color': story.color }}
-              onClick={() => onOpenStory(story)}
+        <nav className="hero__pages" aria-label="More pages">
+          {SUBPAGES.map(([path, { title, card }]) => (
+            <a
+              key={path}
+              href={path}
+              className="page-card"
+              style={{ '--card-color': card.color }}
+              onClick={(event) => followLink(event, onNavigate, path)}
             >
-              <b className="story-card__title">{story.title}</b>
-              <span className="story-card__caption">{story.caption}</span>
-              <span className="story-card__action">Show me</span>
-            </button>
+              <b className="page-card__title">{title}</b>
+              <span className="page-card__caption">{card.caption}</span>
+              <span className="page-card__action">{card.action}</span>
+            </a>
           ))}
-        </div>
+        </nav>
       </div>
     </header>
   );
