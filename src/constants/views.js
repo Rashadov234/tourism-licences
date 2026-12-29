@@ -5,10 +5,9 @@ import {
   YEARS,
 } from './categories';
 
-export const DEFAULT_VIEW = 'all';
-
 /**
- * The six views, in navigation order. The key is also the URL hash (#map, #years…).
+ * The views, in page order. Each has a section of its own; the key is also the
+ * section's id, so #map or #years links straight to it.
  *
  * dimension  the field this view groups and filters by (none for Reception)
  * values     every value of that dimension, in display order
@@ -20,14 +19,6 @@ export const VIEWS = {
     description:
       'One building, 137 windows, oldest licence at the top left. Click a figure to see which windows it means.',
   },
-  map: {
-    name: 'Where',
-    title: 'Where are they?',
-    description:
-      'Mount Lebanon holds 68, more than all the other governorates together. Two groups wait at sea: Beirut’s 24, too many for its small patch, and 14 whose address does not say where they are.',
-    dimension: 'governorate',
-    values: GOVERNORATE_KEYS,
-  },
   years: {
     name: 'Licences by year',
     title: 'Licences by year',
@@ -35,6 +26,14 @@ export const VIEWS = {
       'Each column is a year, each square a licence. 2007 and 2009 tie for tallest with 15. 2003 and 2004 had two each.',
     dimension: 'year',
     values: YEARS,
+  },
+  map: {
+    name: 'Where',
+    title: 'Where are they?',
+    description:
+      'Mount Lebanon holds 68, more than all the other governorates together. Two groups wait at sea: Beirut’s 24, too many for its small patch, and 14 whose address does not say where they are.',
+    dimension: 'governorate',
+    values: GOVERNORATE_KEYS,
   },
   grades: {
     name: 'Stars',
@@ -55,12 +54,6 @@ export const VIEWS = {
 };
 
 export const VIEW_KEYS = Object.keys(VIEWS);
-
-/** Views that have a section of their own on the page, instead of a tab. */
-export const SECTION_VIEW_KEYS = ['map', 'grades', 'types'];
-
-/** Views reached through the tabs of the main stage. */
-export const TAB_VIEW_KEYS = VIEW_KEYS.filter((key) => !SECTION_VIEW_KEYS.includes(key));
 
 /** The view that shows a given dimension, e.g. 'year' → 'years', or undefined if none does. */
 export function getViewForDimension(dimension) {

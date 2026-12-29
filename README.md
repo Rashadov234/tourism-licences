@@ -40,16 +40,18 @@ src/
   constants/     Categories, views, story cards and key figures: most texts are here
   scenes/        One file per view: where the windows go and what is drawn behind them
   components/    The parts of the page
-  hooks/         Filters, navigation, stage size and scenery transition
+  hooks/         Filters and stage size
   utils/         Sorting, searching, formatting
   styles/        One CSS file per part of the page; colours are in base.css
 ```
 
 ## How the stage works
 
-The 137 windows are ordinary buttons that are never re-created. Each scene has a
+Every view has a section of its own, and each section's stage holds its own 137 windows.
+They are ordinary buttons that are never re-created. Each scene has a
 `computeLayout({ width, height })` function that returns a position for every establishment.
-When the view changes, the windows get new positions and a CSS transition moves them.
+When a stage is resized, the windows get new positions and a CSS transition moves them.
+The filters are shared, so the same windows are lit in every section.
 
 - `components/Stage.jsx` puts the layers together.
 - `scenes/index.js` describes what a scene file must export.
@@ -65,6 +67,6 @@ When the view changes, the windows get new positions and a CSS transition moves 
 
 Three things are drawn for exactly today's data. If rows are added or removed, also update:
 
-- the building grid in `receptionScene.jsx` (137 windows) and `typesScene.jsx` (113 hotels)
+- the building grid in `receptionScene.jsx` (137 windows)
 - `windowPoints` in `lebanonMap.json`, one point per establishment outside Beirut
 - the numbers written in the texts in `src/constants` and `src/components/Hero.jsx`

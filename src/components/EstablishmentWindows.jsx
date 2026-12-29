@@ -1,22 +1,12 @@
-import { memo, useMemo } from 'react';
+import { memo } from 'react';
 import { GROUPS } from '../constants/categories';
 import { ESTABLISHMENTS } from '../utils/establishments';
-
-const STAGGER_MS = 3;
 
 /** Each stage has its own 137 windows, so ids carry the stage's scope. */
 export const getWindowElementId = (scope, establishmentId) => `${scope}-window-${establishmentId}`;
 
-/** Windows leave one after another, starting from the top left of the new scene. */
-function getMoveOrder(positions) {
-  const distance = ({ id }) => positions[id].x + positions[id].y * 0.5;
-  const sorted = [...ESTABLISHMENTS].sort((a, b) => distance(a) - distance(b));
-  return new Map(sorted.map(({ id }, index) => [id, index]));
-}
-
-function getWindowStyle(position, delay) {
+function getWindowStyle(position) {
   return {
-    '--move-delay': delay,
     transform: `translate(${position.x.toFixed(1)}px, ${position.y.toFixed(1)}px)`,
     width: `${position.width.toFixed(1)}px`,
     height: `${position.height.toFixed(1)}px`,
@@ -33,17 +23,14 @@ function handleArrowKeys(event) {
 }
 
 /**
- * The 137 windows. They are never re-created: only their position changes,
- * and the CSS transition on `.window` turns that into movement.
+ * The 137 windows of one stage. They are never re-created: when the stage is
+ * resized only their position changes, and the CSS transition on `.window` moves them.
  */
-function EstablishmentWindows({ scope, positions, isStaggered, litIds, onOpen }) {
-  const moveOrder = useMemo(() => positions && getMoveOrder(positions), [positions]);
-
+function EstablishmentWindows({ scope, positions, litIds, onOpen }) {
   return (
     <div onKeyDown={handleArrowKeys}>
       {ESTABLISHMENTS.map((establishment) => {
         const { id, nameEn, group, legibility } = establishment;
-        const delay = isStaggered && moveOrder ? `${moveOrder.get(id) * STAGGER_MS}ms` : '0s';
         const offClass = litIds.has(id) ? '' : 'window--off';
 
         return (
@@ -54,7 +41,7 @@ function EstablishmentWindows({ scope, positions, isStaggered, litIds, onOpen })
             className={`window window--${legibility} ${offClass}`}
             style={{
               '--window-color': GROUPS[group].color,
-              ...(positions && getWindowStyle(positions[id], delay)),
+              ...(positions && getWindowStyle(positions[id])),
             }}
             data-establishment-id={id}
             aria-label={nameEn}

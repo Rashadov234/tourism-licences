@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import AboutData from './components/AboutData';
 import FilterBar from './components/FilterBar';
 import Hero from './components/Hero';
@@ -6,16 +6,14 @@ import InfoPanel from './components/InfoPanel';
 import Registry from './components/Registry';
 import RoomDialog from './components/RoomDialog';
 import Stage from './components/Stage';
-import ViewNav from './components/ViewNav';
-import { getViewForDimension, SECTION_VIEW_KEYS, VIEWS } from './constants/views';
+import { getViewForDimension, VIEW_KEYS, VIEWS } from './constants/views';
 import { useFilters } from './hooks/useFilters';
-import { useNavigation } from './hooks/useNavigation';
 import { ESTABLISHMENTS, sortEstablishments } from './utils/establishments';
 
 const PAGE_SIZE = 12;
-const MAIN_SCOPE = 'views';
+const SHOW_MORE_STEP = 24;
 
-/** A view that stays put in its own section: the same stage and panel, without tabs. */
+/** One view in a section of its own: colour key and filters, stage, panel. */
 function ViewSection({ view, sectionRef, filters, liftFloor, onOpenRoom, onOpenShortcut }) {
   return (
     <section
@@ -26,41 +24,35 @@ function ViewSection({ view, sectionRef, filters, liftFloor, onOpenRoom, onOpenS
     >
       <FilterBar filters={filters} />
       <div className="stage-layout">
-        <Stage
-          scope={view}
-          navigation={{ view, id: 0 }}
-          filters={filters}
-          liftFloor={liftFloor}
-          onOpenRoom={onOpenRoom}
-        />
+        <Stage view={view} filters={filters} liftFloor={liftFloor} onOpenRoom={onOpenRoom} />
         <InfoPanel view={view} filters={filters} onOpenShortcut={onOpenShortcut} />
       </div>
     </section>
   );
 }
-const SHOW_MORE_STEP = 24;
 
 export default function App() {
-  const { navigation, goToView } = useNavigation();
   const filters = useFilters();
   const [sortKey, setSortKey] = useState('oldest');
   const [visibleRows, setVisibleRows] = useState(PAGE_SIZE);
   const [liftFloor, setLiftFloor] = useState('3-star');
-  // The open room: { establishment, neighbours, originElement }, or null.
+  // The open room: { establishment, neighbours, originElement, scope }, or null.
   const [room, setRoom] = useState(null);
-  const viewsRef = useRef(null);
-  const mapRef = useRef(null);
-  const gradesRef = useRef(null);
-  const sectionRefs = { map: mapRef, grades: gradesRef };
+  // One ref per section, keyed by view.
+  const sectionRefs = useRef({});
 
   const sortedEstablishments = useMemo(
     () => sortEstablishments(filters.litEstablishments, sortKey),
     [filters.litEstablishments, sortKey],
   );
 
-  const isSectionView = (view) => SECTION_VIEW_KEYS.includes(view);
-  const scrollToView = (view) =>
-    (isSectionView(view) ? sectionRefs[view] : viewsRef).current.scrollIntoView();
+  const scrollToView = (view) => sectionRefs.current[view]?.scrollIntoView();
+
+  // The sections are drawn after the page loads, so a link such as #map needs a hand.
+  useEffect(() => {
+    const view = window.location.hash.slice(1);
+    if (Object.hasOwn(VIEWS, view)) sectionRefs.current[view].scrollIntoView();
+  }, []);
 
   const toggleFilter = (dimension, value) => {
     const isSwitchingOn = !filters.isSelected(dimension, value);
@@ -74,20 +66,12 @@ export default function App() {
     setVisibleRows(PAGE_SIZE);
   };
 
-  /**
-   * Opens a view with only the given filters switched on. A view with a section
-   * of its own is always scrolled to; a tab only when `scroll` is set.
-   */
-  const openShortcut = ({ view, filters: shortcutFilters }, { scroll = false } = {}) => {
+  /** Switches on only the given filters and scrolls to the view's section. */
+  const openShortcut = ({ view, filters: shortcutFilters }) => {
     filters.replace(shortcutFilters);
     if (shortcutFilters.classification) setLiftFloor(shortcutFilters.classification[0]);
     setVisibleRows(PAGE_SIZE);
-    if (isSectionView(view)) {
-      scrollToView(view);
-      return;
-    }
-    goToView(view);
-    if (scroll) scrollToView(view);
+    scrollToView(view);
   };
 
   const showRoom = (nextRoom) => {
@@ -95,8 +79,8 @@ export default function App() {
     setRoom(nextRoom);
   };
 
-  // `scope` is the stage the window belongs to; the registry passes none.
-  const openRoom = (establishment, originElement, scope = MAIN_SCOPE) => {
+  // `scope` is the view whose stage holds the window; the registry passes none.
+  const openRoom = (establishment, originElement, scope = 'all') => {
     // "Next door" walks through the lit windows, or all of them from an unlit one.
     const isLit = filters.litIds.has(establishment.id);
     const neighbours = isLit ? sortedEstablishments : ESTABLISHMENTS;
@@ -111,10 +95,7 @@ export default function App() {
   };
 
   const openCategoryFromRoom = (dimension, value) => {
-    openShortcut(
-      { view: getViewForDimension(dimension), filters: { [dimension]: [value] } },
-      { scroll: true },
-    );
+    openShortcut({ view: getViewForDimension(dimension), filters: { [dimension]: [value] } });
   };
 
   // Scenes and panels toggle filters through this object.
@@ -122,35 +103,16 @@ export default function App() {
 
   return (
     <>
-      <Hero
-        onOpenStory={(story) => openShortcut(story, { scroll: true })}
-      />
+      <Hero onOpenStory={openShortcut} />
 
       <main>
-        <section className="container" ref={viewsRef} aria-label="The 137 windows">
-          <ViewNav currentView={navigation.view} onSelect={goToView} />
-          <FilterBar filters={filterControls} />
-          <div className="stage-layout">
-            <Stage
-              scope={MAIN_SCOPE}
-              navigation={navigation}
-              filters={filterControls}
-              liftFloor={liftFloor}
-              onOpenRoom={openRoom}
-            />
-            <InfoPanel
-              view={navigation.view}
-              filters={filterControls}
-              onOpenShortcut={openShortcut}
-            />
-          </div>
-        </section>
-
-        {SECTION_VIEW_KEYS.map((view) => (
+        {VIEW_KEYS.map((view) => (
           <ViewSection
             key={view}
             view={view}
-            sectionRef={sectionRefs[view]}
+            sectionRef={(element) => {
+              sectionRefs.current[view] = element;
+            }}
             filters={filterControls}
             liftFloor={liftFloor}
             onOpenRoom={openRoom}

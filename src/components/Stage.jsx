@@ -1,5 +1,4 @@
 import { useMemo, useRef, useState } from 'react';
-import { useSceneryTransition } from '../hooks/useSceneryTransition';
 import { useStageSize } from '../hooks/useStageSize';
 import { SCENES } from '../scenes';
 import EstablishmentWindows from './EstablishmentWindows';
@@ -7,29 +6,19 @@ import Lift from './Lift';
 import WindowTooltip from './WindowTooltip';
 
 /**
- * The box where the 137 windows live.
+ * The box where one view's 137 windows live.
  *
  * Layers, back to front: scenery (SVG), labels, lift, windows, tooltip.
- * On navigation the windows fly to the new scene at once, while the scenery and
- * labels of the old scene fade out and are then replaced (see useSceneryTransition).
+ * `view` also names the stage's windows (see getWindowElementId).
  */
-export default function Stage({ scope, navigation, filters, liftFloor, onOpenRoom }) {
+export default function Stage({ view, filters, liftFloor, onOpenRoom }) {
   const stageRef = useRef(null);
-  const size = useStageSize(stageRef, navigation.id);
-  const { sceneryView, isFading } = useSceneryTransition(navigation);
+  const size = useStageSize(stageRef);
   const [tooltip, setTooltip] = useState({ windowElement: null, isVisible: false });
 
-  const scene = SCENES[navigation.view];
+  const scene = SCENES[view];
   const layout = useMemo(() => size && scene.computeLayout(size), [size, scene]);
-
-  const sceneryScene = SCENES[sceneryView];
-  const sceneryLayout = useMemo(
-    () => size && sceneryScene.computeLayout(size),
-    [size, sceneryScene],
-  );
-
-  const { Scenery, Labels } = sceneryScene;
-  const fadeClass = isFading ? 'is-faded-out' : '';
+  const { Scenery, Labels } = scene;
 
   // The last window is kept while hiding, so the tooltip fades out with its text.
   const hideTooltip = () => setTooltip((current) => ({ ...current, isVisible: false }));
@@ -49,23 +38,22 @@ export default function Stage({ scope, navigation, filters, liftFloor, onOpenRoo
       onPointerLeave={hideTooltip}
     >
       <svg
-        className={`stage__scenery ${fadeClass}`}
+        className="stage__scenery"
         viewBox={size ? `0 0 ${size.width} ${size.height}` : undefined}
         aria-hidden="true"
       >
-        {sceneryLayout && <Scenery layout={sceneryLayout} filters={filters} />}
+        {layout && <Scenery layout={layout} filters={filters} />}
       </svg>
 
-      <div className={`stage__labels ${fadeClass}`}>
-        {sceneryLayout && Labels && <Labels layout={sceneryLayout} filters={filters} />}
+      <div className="stage__labels">
+        {layout && Labels && <Labels layout={layout} filters={filters} />}
       </div>
 
-      <Lift layout={navigation.view === 'grades' ? layout : null} floor={liftFloor} />
+      {view === 'grades' && <Lift layout={layout} floor={liftFloor} />}
 
       <EstablishmentWindows
-        scope={scope}
+        scope={view}
         positions={layout?.positions}
-        isStaggered={navigation.id !== size?.navigationId}
         litIds={filters.litIds}
         onOpen={onOpenRoom}
       />
