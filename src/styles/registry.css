@@ -2,13 +2,7 @@
 
 /* The registry fills its own page, so its tint runs from the top strip down. */
 .registry {
-  min-height: calc(100vh - 28px);
   padding-bottom: 44px;
-  background: var(--tint);
-}
-
-.registry__title {
-  margin-top: 16px;
 }
 
 .registry__summary {

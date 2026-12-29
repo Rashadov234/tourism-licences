@@ -35,9 +35,17 @@
       "en": "Open page",
       "ar": "افتح الصفحة"
     },
-    "backToOverview": {
-      "en": "← Back to the overview",
-      "ar": "→ العودة إلى الصفحة الرئيسية"
+    "breadcrumb": {
+      "en": "Breadcrumb",
+      "ar": "مسار التنقل"
+    },
+    "back": {
+      "en": "Back",
+      "ar": "رجوع"
+    },
+    "backArrow": {
+      "en": "←",
+      "ar": "→"
     },
     "activeFilters": {
       "en": "Active filters",

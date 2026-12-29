@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Breadcrumbs from './components/Breadcrumbs';
 import FilterBar from './components/FilterBar';
 import Hero from './components/Hero';
 import Registry from './components/Registry';
@@ -8,7 +9,7 @@ import TopStrip from './components/TopStrip';
 import { getPageForView, HOME_PATH, PAGES } from './constants/pages';
 import { getViewForDimension, VIEWS } from './constants/views';
 import { useFilters } from './hooks/useFilters';
-import { buildUrl, followLink, useRoute } from './hooks/useRoute';
+import { useRoute } from './hooks/useRoute';
 import { LANGUAGES, LangContext, pick, useI18n } from './i18n';
 import { ESTABLISHMENTS, sortEstablishments } from './utils/establishments';
 
@@ -37,20 +38,6 @@ function ViewSection({ view, sectionRef, filters, onOpenRoom, isPaired = false }
       <FilterBar filters={filters} />
       <Stage view={view} filters={filters} onOpenRoom={onOpenRoom} />
     </section>
-  );
-}
-
-/** "Back to the overview", at the top of each subpage. */
-function BackLink({ lang, onClick }) {
-  const { t } = useI18n();
-  return (
-    <a
-      href={buildUrl(lang, HOME_PATH)}
-      className="back-link"
-      onClick={(event) => followLink(event, onClick)}
-    >
-      {t('backToOverview')}
-    </a>
   );
 }
 
@@ -152,13 +139,11 @@ export default function App() {
     />
   );
 
-  const backLink = <BackLink lang={lang} onClick={() => navigate(HOME_PATH)} />;
-
   const renderPage = () => {
     if (route.path === '/years') {
       return (
         <>
-          <div className="container">{backLink}</div>
+          <Breadcrumbs path={route.path} onNavigate={navigate} />
           {renderSection('years')}
         </>
       );
@@ -166,7 +151,9 @@ export default function App() {
 
     if (route.path === '/registry') {
       return (
-        <Registry
+        <>
+          <Breadcrumbs path={route.path} onNavigate={navigate} />
+          <Registry
           establishments={sortedEstablishments}
           visibleRows={visibleRows}
           searchText={filters.searchText}
@@ -179,8 +166,8 @@ export default function App() {
             filters.replace();
             setVisibleRows(PAGE_SIZE);
           }}
-          backLink={backLink}
-        />
+          />
+        </>
       );
     }
 

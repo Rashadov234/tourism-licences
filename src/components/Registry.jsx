@@ -71,7 +71,6 @@ export default function Registry({
   onShowMore,
   onOpenRoom,
   onShowAll,
-  backLink,
 }) {
   const { t } = useI18n();
   const hiddenRows = establishments.length - visibleRows;
@@ -83,8 +82,7 @@ export default function Registry({
   return (
     <section className="registry">
       <div className="container">
-        {backLink}
-        <h2 className="section-title registry__title">{t('registryTitle')}</h2>
+        <h2 className="section-title">{t('registryTitle')}</h2>
         <p className="registry__summary">
           {summary}
           {isFiltered && (

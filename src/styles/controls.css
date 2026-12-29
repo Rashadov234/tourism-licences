@@ -47,3 +47,75 @@
 .filter-chips .pill--clear {
   border-color: var(--line-strong);
 }
+
+/* ---------- Breadcrumbs, at the top of each subpage ---------- */
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding-top: 20px;
+}
+
+.crumbs__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 20px;
+  border-radius: 12px;
+  background: var(--accent);
+  box-shadow: var(--accent-glow);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.crumbs__back:hover,
+.crumbs__back:focus-visible {
+  background: var(--accent-deep);
+  transform: translateY(-1px);
+}
+
+.crumbs__trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 700;
+  list-style: none;
+}
+
+/* In Arabic the browser mirrors this arrow, so it points the way the text reads. */
+.crumbs__trail li + li::before {
+  content: '›';
+  margin: 0 10px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.crumbs__trail a {
+  color: var(--accent-deep);
+  text-decoration: none;
+}
+
+.crumbs__trail a:hover {
+  text-decoration: underline;
+}
+
+.crumbs__trail [aria-current='page'] {
+  color: var(--navy);
+}
+
+/* The page's first section starts a little lower under the breadcrumbs. */
+.crumbs + .view-section,
+.crumbs + .registry {
+  padding-top: 40px;
+}
