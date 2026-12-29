@@ -1,8 +1,8 @@
-import { getLabel, LEGIBILITY } from '../constants/categories';
-import { formatAddress, formatDate } from '../utils/establishments';
+import { getLabel, getTypeLabel, LEGIBILITY } from '../constants/categories';
+import { pick, useI18n } from '../i18n';
+import { formatAddress, formatDate, getName, getOtherName } from '../utils/establishments';
 
-const NOT_LEGIBLE = 'Not legible in the source';
-
+/** Text that is always Arabic, as written in the registry. */
 function ArabicText({ children }) {
   return (
     <span lang="ar" dir="rtl">
@@ -13,10 +13,11 @@ function ArabicText({ children }) {
 
 /** One line of the details list. Falls back to "Not recorded" when there is no value. */
 function Fact({ label, children }) {
+  const { t } = useI18n();
   return (
     <>
       <dt>{label}</dt>
-      <dd>{children || 'Not recorded'}</dd>
+      <dd>{children || t('notRecorded')}</dd>
     </>
   );
 }
@@ -29,8 +30,10 @@ export default function RoomDetails({
   onClose,
   onOpenCategory,
 }) {
+  const { lang, t } = useI18n();
   const { licenceNumber, classificationAr, investor, stars, legibility } = establishment;
   const address = formatAddress(establishment);
+  const otherLang = lang === 'ar' ? 'en' : 'ar';
 
   /** A link that leaves the room and shows every establishment sharing this value. */
   const renderCategoryLink = (dimension, text) => (
@@ -45,52 +48,57 @@ export default function RoomDetails({
 
   return (
     <>
-      <button type="button" className="pill room__close" aria-label="Close" onClick={onClose}>
+      <button type="button" className="pill room__close" aria-label={t('close')} onClick={onClose}>
         ×
       </button>
       <h2 id="room-name" className="room__name">
-        {establishment.nameEn}
+        {getName(establishment, lang)}
       </h2>
-      <p className="room__name-ar" lang="ar" dir="auto">
-        {establishment.nameAr}
+      <p className="room__name-other" lang={otherLang} dir="auto">
+        {getOtherName(establishment, lang)}
       </p>
       {stars && (
-        <span className="room__stars" aria-label={`${stars} stars`}>
+        <span className="room__stars" aria-label={t('starsLabel', { count: stars })}>
           {'★'.repeat(stars)}
         </span>
       )}
 
       <dl className="room__facts">
-        <Fact label="Licence no.">{licenceNumber || NOT_LEGIBLE}</Fact>
-        <Fact label="Date">{formatDate(establishment.licenceDate) || NOT_LEGIBLE}</Fact>
-        <Fact label="Year">{renderCategoryLink('year', establishment.year)}</Fact>
-        <Fact label="Type">{renderCategoryLink('group', establishment.type)}</Fact>
-        <Fact label="Classification">
+        <Fact label={t('factLicence')}>{licenceNumber || t('notLegible')}</Fact>
+        <Fact label={t('factDate')}>
+          {formatDate(establishment.licenceDate, lang) || t('notLegible')}
+        </Fact>
+        <Fact label={t('factYear')}>{renderCategoryLink('year', establishment.year)}</Fact>
+        <Fact label={t('factType')}>
+          {renderCategoryLink('group', getTypeLabel(establishment.type, lang))}
+        </Fact>
+        <Fact label={t('factClassification')}>
           {renderCategoryLink(
             'classification',
-            getLabel('classification', establishment.classification),
+            getLabel('classification', establishment.classification, lang),
           )}
         </Fact>
-        <Fact label="As written">
+        <Fact label={t('factAsWritten')}>
           {classificationAr && <ArabicText>{classificationAr}</ArabicText>}
         </Fact>
-        <Fact label="Governorate">
-          {renderCategoryLink('governorate', getLabel('governorate', establishment.governorate))}
+        <Fact label={t('factGovernorate')}>
+          {renderCategoryLink(
+            'governorate',
+            getLabel('governorate', establishment.governorate, lang),
+          )}
         </Fact>
-        <Fact label="Address">{address && <ArabicText>{address}</ArabicText>}</Fact>
-        <Fact label="Investor">{investor && <ArabicText>{investor}</ArabicText>}</Fact>
-        <Fact label="Legibility">{LEGIBILITY[legibility].shortLabel}</Fact>
+        <Fact label={t('factAddress')}>{address && <ArabicText>{address}</ArabicText>}</Fact>
+        <Fact label={t('factInvestor')}>{investor && <ArabicText>{investor}</ArabicText>}</Fact>
+        <Fact label={t('factLegibility')}>{pick(LEGIBILITY[legibility].shortLabel, lang)}</Fact>
       </dl>
 
       <div className="room__footer">
         <button type="button" className="pill" onClick={() => onStep(-1)}>
-          ← Previous
+          {t('previous')}
         </button>
-        <span className="room__position">
-          {position} of {total}
-        </span>
+        <span className="room__position">{t('position', { position, total })}</span>
         <button type="button" className="pill" onClick={() => onStep(1)}>
-          Next →
+          {t('next')}
         </button>
       </div>
     </>

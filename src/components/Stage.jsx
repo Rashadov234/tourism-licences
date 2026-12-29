@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { useStageSize } from '../hooks/useStageSize';
+import { useI18n } from '../i18n';
 import { SCENES } from '../scenes';
 import EstablishmentWindows from './EstablishmentWindows';
 import Lift from './Lift';
@@ -10,8 +11,11 @@ import WindowTooltip from './WindowTooltip';
  *
  * Layers, back to front: scenery (SVG), labels, lift, windows, tooltip.
  * `view` also names the stage's windows (see getWindowElementId).
+ * The stage is always laid out left to right, so the scenes' coordinates work in
+ * both languages; the labels and tooltip inside it follow the page's language.
  */
 export default function Stage({ view, filters, liftFloor, onOpenRoom }) {
+  const { lang } = useI18n();
   const stageRef = useRef(null);
   const size = useStageSize(stageRef);
   const [tooltip, setTooltip] = useState({ windowElement: null, isVisible: false });
@@ -33,6 +37,7 @@ export default function Stage({ view, filters, liftFloor, onOpenRoom }) {
     <div
       ref={stageRef}
       className={`box stage ${scene.stageClass ?? ''}`}
+      dir="ltr"
       onPointerOver={updateTooltip}
       onFocus={updateTooltip}
       onPointerLeave={hideTooltip}
@@ -55,6 +60,7 @@ export default function Stage({ view, filters, liftFloor, onOpenRoom }) {
         scope={view}
         positions={layout?.positions}
         litIds={filters.litIds}
+        lang={lang}
         onOpen={onOpenRoom}
       />
 

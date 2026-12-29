@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { GROUPS } from '../constants/categories';
-import { ESTABLISHMENTS } from '../utils/establishments';
+import { ESTABLISHMENTS, getName } from '../utils/establishments';
 
 /** Each stage has its own 137 windows, so ids carry the stage's scope. */
 export const getWindowElementId = (scope, establishmentId) => `${scope}-window-${establishmentId}`;
@@ -26,11 +26,11 @@ function handleArrowKeys(event) {
  * The 137 windows of one stage. They are never re-created: when the stage is
  * resized only their position changes, and the CSS transition on `.window` moves them.
  */
-function EstablishmentWindows({ scope, positions, litIds, onOpen }) {
+function EstablishmentWindows({ scope, positions, litIds, lang, onOpen }) {
   return (
     <div onKeyDown={handleArrowKeys}>
       {ESTABLISHMENTS.map((establishment) => {
-        const { id, nameEn, group, legibility } = establishment;
+        const { id, group, legibility } = establishment;
         const offClass = litIds.has(id) ? '' : 'window--off';
 
         return (
@@ -44,7 +44,7 @@ function EstablishmentWindows({ scope, positions, litIds, onOpen }) {
               ...(positions && getWindowStyle(positions[id])),
             }}
             data-establishment-id={id}
-            aria-label={nameEn}
+            aria-label={getName(establishment, lang)}
             onClick={(event) => onOpen(establishment, event.currentTarget, scope)}
           />
         );

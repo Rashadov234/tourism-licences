@@ -31,9 +31,11 @@ The page opens at http://localhost:5173.
 
 Or from the terminal, inside this folder: `npx vercel`.
 
-The site has three pages: `/` (overview), `/years` and `/registry`. They are drawn in the
-browser, so `vercel.json` sends every address to `index.html`. On another host, set up the
-same fallback, or `/years` and `/registry` will give a 404 when opened directly.
+The site is in English and Arabic, with three pages in each: `/en/` (overview), `/en/years`,
+`/en/registry`, and the same under `/ar/`. A bare address such as `/` or `/years` opens the
+English page. The pages are drawn in the browser, so `vercel.json` sends every address to
+`index.html`. On another host, set up the same fallback, or the pages will give a 404 when
+opened directly.
 
 ## Where things are
 
@@ -66,6 +68,7 @@ The filters are shared, so the same windows are lit in every section.
 | ------------------------------- | --------------------------------- |
 | A title or description of a view | `src/constants/views.js`          |
 | The pages and their banner cards | `src/constants/pages.js`          |
+| Buttons, labels, other interface text, in both languages | `src/i18n.js` |
 | Colours                          | `src/styles/base.css`; window colours in `src/constants/categories.js` |
 | An establishment                 | `src/data/establishments.json`    |
 

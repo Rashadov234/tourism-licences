@@ -1,22 +1,40 @@
-import { getLabel, LEGIBILITY } from '../constants/categories';
-import { formatDate, SORT_OPTIONS, TOTAL } from '../utils/establishments';
+import { getLabel, getTypeLabel, LEGIBILITY } from '../constants/categories';
+import { pick, useI18n } from '../i18n';
+import {
+  formatDate,
+  getName,
+  getOtherName,
+  SORT_OPTIONS,
+  TOTAL,
+} from '../utils/establishments';
 
-const COLUMNS = ['No.', 'Name', 'Type and class', 'Governorate', 'Date', 'Legibility'];
+/** Keys of the column names in src/i18n.js. */
+const COLUMNS = [
+  'columnNumber',
+  'columnName',
+  'columnType',
+  'columnGovernorate',
+  'columnDate',
+  'columnLegibility',
+];
 
 /** Column names over the rows. Hidden on narrow screens, where each row is a card. */
 function RegistryHeader() {
+  const { t } = useI18n();
   return (
     <div className="registry-header" aria-hidden="true">
       {COLUMNS.map((column) => (
-        <span key={column}>{column}</span>
+        <span key={column}>{t(column)}</span>
       ))}
     </div>
   );
 }
 
 function RegistryRow({ establishment, onOpen }) {
-  const { licenceNumber, nameEn, nameAr, type, classification, governorate, legibility } =
-    establishment;
+  const { lang } = useI18n();
+  const { licenceNumber, type, classification, governorate, legibility } = establishment;
+  const classificationLabel = getLabel('classification', classification, lang);
+  const otherLang = lang === 'ar' ? 'en' : 'ar';
 
   return (
     <button
@@ -26,20 +44,22 @@ function RegistryRow({ establishment, onOpen }) {
     >
       <b className="registry-row__number">{licenceNumber || '–'}</b>
       <span>
-        <strong className="registry-row__name">{nameEn}</strong>
-        <small className="registry-row__name-ar" lang="ar" dir="rtl">
-          {nameAr}
+        <strong className="registry-row__name">{getName(establishment, lang)}</strong>
+        <small className="registry-row__name-other" lang={otherLang} dir="auto">
+          {getOtherName(establishment, lang)}
         </small>
       </span>
       <span className="registry-row__detail">
-        {`${type}, ${getLabel('classification', classification).toLowerCase()}`}
+        {lang === 'ar'
+          ? `${getTypeLabel(type, lang)}، ${classificationLabel}`
+          : `${type}, ${classificationLabel.toLowerCase()}`}
       </span>
-      <span className="registry-row__detail">{getLabel('governorate', governorate)}</span>
+      <span className="registry-row__detail">{getLabel('governorate', governorate, lang)}</span>
       <span className="registry-row__detail">
-        {formatDate(establishment.licenceDate) || establishment.year}
+        {formatDate(establishment.licenceDate, lang) || establishment.year}
       </span>
       <span className={`legibility-badge legibility-badge--${legibility}`}>
-        {LEGIBILITY[legibility].shortLabel}
+        {pick(LEGIBILITY[legibility].shortLabel, lang)}
       </span>
     </button>
   );
@@ -57,22 +77,23 @@ export default function Registry({
   onShowAll,
   backLink,
 }) {
+  const { t } = useI18n();
   const hiddenRows = establishments.length - visibleRows;
   const isFiltered = establishments.length !== TOTAL;
-  const summary = !isFiltered
-    ? `All ${TOTAL} establishments. Click a row to see its details.`
-    : `${establishments.length} of ${TOTAL}, matching your filters and search.`;
+  const summary = isFiltered
+    ? t('registryFiltered', { count: establishments.length, total: TOTAL })
+    : t('registryAll', { total: TOTAL });
 
   return (
     <section className="registry">
       <div className="container">
         {backLink}
-        <h2 className="section-title registry__title">The full registry</h2>
+        <h2 className="section-title registry__title">{t('registryTitle')}</h2>
         <p className="registry__summary">
           {summary}
           {isFiltered && (
             <button type="button" className="registry__show-all" onClick={onShowAll}>
-              Show all {TOTAL}
+              {t('showAll', { total: TOTAL })}
             </button>
           )}
         </p>
@@ -81,20 +102,20 @@ export default function Registry({
           <input
             type="search"
             className="registry__search"
-            aria-label="Search the registry"
-            placeholder="Search a name, investor, town or licence no."
+            aria-label={t('searchLabel')}
+            placeholder={t('searchPlaceholder')}
             value={searchText}
             onChange={(event) => onSearch(event.target.value)}
           />
           <select
             className="registry__sort"
-            aria-label="Sort by"
+            aria-label={t('sortLabel')}
             value={sortKey}
             onChange={(event) => onSort(event.target.value)}
           >
             {Object.entries(SORT_OPTIONS).map(([key, { label }]) => (
               <option key={key} value={key}>
-                {label}
+                {t(label)}
               </option>
             ))}
           </select>
@@ -106,13 +127,13 @@ export default function Registry({
             <RegistryRow key={establishment.id} establishment={establishment} onOpen={onOpenRoom} />
           ))}
           {establishments.length === 0 && (
-            <p className="registry__empty">No establishment matches your filters and search.</p>
+            <p className="registry__empty">{t('noMatch')}</p>
           )}
         </div>
 
         {hiddenRows > 0 && (
           <button type="button" className="pill registry__more" onClick={onShowMore}>
-            Show more ({hiddenRows} left)
+            {t('showMore', { count: hiddenRows })}
           </button>
         )}
       </div>

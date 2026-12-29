@@ -109,7 +109,7 @@
   font-weight: 800;
 }
 
-.registry-row__name-ar {
+.registry-row__name-other {
   color: var(--muted);
   font-size: 14px;
 }
@@ -132,6 +132,11 @@
 .legibility-badge--low {
   background: var(--red-soft);
   color: var(--red-ink);
+}
+
+/* Arabic letters join up: spacing them apart breaks the words. */
+[dir='rtl'] .registry-header {
+  letter-spacing: 0;
 }
 
 @media (max-width: 760px) {

@@ -5,24 +5,53 @@
  */
 
 /**
- * Type groups. The colour is used for the windows in every scene.
- * `mobileLabel` is the short name used on the type chart when it is narrow.
+ * Every label is { en, ar }; see pick() in src/i18n.js.
+ * `mobileLabel` is the short name used on a narrow chart.
  */
+
+/** Type groups. The colour is used for the windows in every scene. */
 export const GROUPS = {
-  hotel: { label: 'Hotels', mobileLabel: 'Hotels', color: '#0c9fc1' },
-  'pool-chalet': { label: 'Pools and chalets', mobileLabel: 'Pools', color: '#1e3a5f' },
-  resort: { label: 'Resorts', mobileLabel: 'Resorts', color: '#f59e0b' },
-  other: { label: 'Other', mobileLabel: 'Other', color: '#9a89cf' },
+  hotel: {
+    label: { en: 'Hotels', ar: 'فنادق' },
+    mobileLabel: { en: 'Hotels', ar: 'فنادق' },
+    color: '#0c9fc1',
+  },
+  'pool-chalet': {
+    label: { en: 'Pools and chalets', ar: 'مسابح وشاليهات' },
+    mobileLabel: { en: 'Pools', ar: 'مسابح' },
+    color: '#1e3a5f',
+  },
+  resort: {
+    label: { en: 'Resorts', ar: 'منتجعات' },
+    mobileLabel: { en: 'Resorts', ar: 'منتجعات' },
+    color: '#f59e0b',
+  },
+  other: {
+    label: { en: 'Other', ar: 'أخرى' },
+    mobileLabel: { en: 'Other', ar: 'أخرى' },
+    color: '#9a89cf',
+  },
 };
 
-/** `mobileLabel` is the short name used on the map on small screens. */
 export const GOVERNORATES = {
-  'mount-lebanon': { label: 'Mount Lebanon', mobileLabel: 'Mount Lebanon' },
-  beirut: { label: 'Beirut', mobileLabel: 'Beirut' },
-  north: { label: 'North Lebanon', mobileLabel: 'North' },
-  south: { label: 'South Lebanon', mobileLabel: 'South' },
-  bekaa: { label: 'Bekaa', mobileLabel: 'Bekaa' },
-  unspecified: { label: 'Not determined', mobileLabel: 'Not determined' },
+  'mount-lebanon': {
+    label: { en: 'Mount Lebanon', ar: 'جبل لبنان' },
+    mobileLabel: { en: 'Mount Lebanon', ar: 'جبل لبنان' },
+  },
+  beirut: { label: { en: 'Beirut', ar: 'بيروت' }, mobileLabel: { en: 'Beirut', ar: 'بيروت' } },
+  north: {
+    label: { en: 'North Lebanon', ar: 'لبنان الشمالي' },
+    mobileLabel: { en: 'North', ar: 'الشمال' },
+  },
+  south: {
+    label: { en: 'South Lebanon', ar: 'لبنان الجنوبي' },
+    mobileLabel: { en: 'South', ar: 'الجنوب' },
+  },
+  bekaa: { label: { en: 'Bekaa', ar: 'البقاع' }, mobileLabel: { en: 'Bekaa', ar: 'البقاع' } },
+  unspecified: {
+    label: { en: 'Not determined', ar: 'غير محدد' },
+    mobileLabel: { en: 'Not determined', ar: 'غير محدد' },
+  },
 };
 
 /**
@@ -30,25 +59,94 @@ export const GOVERNORATES = {
  * `floorSign` is what the lift displays when it stops there.
  */
 export const CLASSIFICATIONS = {
-  international: { label: 'International deluxe', mobileLabel: 'Deluxe', floorSign: 'D' },
-  '5-star': { label: '5 stars', mobileLabel: '5 stars', floorSign: '5' },
-  '4-star': { label: '4 stars', mobileLabel: '4 stars', floorSign: '4' },
-  '3-star': { label: '3 stars', mobileLabel: '3 stars', floorSign: '3' },
-  '2-star': { label: '2 stars', mobileLabel: '2 stars', floorSign: '2' },
-  '1-star': { label: '1 star', mobileLabel: '1 star', floorSign: '1' },
-  historic: { label: 'Historic hotel', mobileLabel: 'Historic', floorSign: 'H' },
-  unclassified: { label: 'Not classified', mobileLabel: 'No class', floorSign: 'G' },
-  'grade-1': { label: 'First grade', mobileLabel: '1st grade', floorSign: 'P1' },
-  'grade-2': { label: 'Second grade', mobileLabel: '2nd grade', floorSign: 'P2' },
-  'grade-3': { label: 'Third grade', mobileLabel: '3rd grade', floorSign: 'P3' },
-  'grade-4': { label: 'Fourth grade', mobileLabel: '4th grade', floorSign: 'P4' },
+  international: {
+    label: { en: 'International deluxe', ar: 'فئة دولية فاخرة' },
+    mobileLabel: { en: 'Deluxe', ar: 'فاخرة' },
+    floorSign: 'D',
+  },
+  '5-star': {
+    label: { en: '5 stars', ar: 'خمس نجوم' },
+    mobileLabel: { en: '5 stars', ar: '5 نجوم' },
+    floorSign: '5',
+  },
+  '4-star': {
+    label: { en: '4 stars', ar: 'أربع نجوم' },
+    mobileLabel: { en: '4 stars', ar: '4 نجوم' },
+    floorSign: '4',
+  },
+  '3-star': {
+    label: { en: '3 stars', ar: 'ثلاث نجوم' },
+    mobileLabel: { en: '3 stars', ar: '3 نجوم' },
+    floorSign: '3',
+  },
+  '2-star': {
+    label: { en: '2 stars', ar: 'نجمتان' },
+    mobileLabel: { en: '2 stars', ar: 'نجمتان' },
+    floorSign: '2',
+  },
+  '1-star': {
+    label: { en: '1 star', ar: 'نجمة واحدة' },
+    mobileLabel: { en: '1 star', ar: 'نجمة' },
+    floorSign: '1',
+  },
+  historic: {
+    label: { en: 'Historic hotel', ar: 'فندق تراثي' },
+    mobileLabel: { en: 'Historic', ar: 'تراثي' },
+    floorSign: 'H',
+  },
+  unclassified: {
+    label: { en: 'Not classified', ar: 'غير مصنّف' },
+    mobileLabel: { en: 'No class', ar: 'غير مصنّف' },
+    floorSign: 'G',
+  },
+  'grade-1': {
+    label: { en: 'First grade', ar: 'الدرجة الأولى' },
+    mobileLabel: { en: '1st grade', ar: 'درجة أولى' },
+    floorSign: 'P1',
+  },
+  'grade-2': {
+    label: { en: 'Second grade', ar: 'الدرجة الثانية' },
+    mobileLabel: { en: '2nd grade', ar: 'درجة ثانية' },
+    floorSign: 'P2',
+  },
+  'grade-3': {
+    label: { en: 'Third grade', ar: 'الدرجة الثالثة' },
+    mobileLabel: { en: '3rd grade', ar: 'درجة ثالثة' },
+    floorSign: 'P3',
+  },
+  'grade-4': {
+    label: { en: 'Fourth grade', ar: 'الدرجة الرابعة' },
+    mobileLabel: { en: '4th grade', ar: 'درجة رابعة' },
+    floorSign: 'P4',
+  },
 };
 
 /** `label` is used on filter chips, `shortLabel` everywhere else. */
 export const LEGIBILITY = {
-  high: { label: 'High legibility', shortLabel: 'High' },
-  medium: { label: 'Medium legibility', shortLabel: 'Medium' },
-  low: { label: 'Low legibility', shortLabel: 'Low' },
+  high: {
+    label: { en: 'High legibility', ar: 'وضوح عالٍ' },
+    shortLabel: { en: 'High', ar: 'عالٍ' },
+  },
+  medium: {
+    label: { en: 'Medium legibility', ar: 'وضوح متوسط' },
+    shortLabel: { en: 'Medium', ar: 'متوسط' },
+  },
+  low: {
+    label: { en: 'Low legibility', ar: 'وضوح منخفض' },
+    shortLabel: { en: 'Low', ar: 'منخفض' },
+  },
+};
+
+/** The detailed type of each establishment, as written in the `type` field of the data. */
+export const TYPES = {
+  Hotel: { en: 'Hotel', ar: 'فندق' },
+  Resort: { en: 'Resort', ar: 'منتجع' },
+  'Historic hotel': { en: 'Historic hotel', ar: 'فندق تراثي' },
+  'Deluxe hotel': { en: 'Deluxe hotel', ar: 'فندق فاخر' },
+  Hostel: { en: 'Hostel', ar: 'نزل شبابي' },
+  'Ski school': { en: 'Ski school', ar: 'مدرسة تزلّج' },
+  'Pool / chalets': { en: 'Pool / chalets', ar: 'مسبح / شاليهات' },
+  'Restaurant & dance hall': { en: 'Restaurant & dance hall', ar: 'مطعم وصالة رقص' },
 };
 
 const FIRST_YEAR = 2000;
@@ -71,7 +169,20 @@ const CATEGORIES_BY_DIMENSION = {
   legibility: LEGIBILITY,
 };
 
-/** Readable label for any filter value, e.g. ('governorate', 'north') → "North Lebanon". */
-export function getLabel(dimension, value) {
-  return dimension === 'year' ? String(value) : CATEGORIES_BY_DIMENSION[dimension][value].label;
+/** Readable label for any filter value, e.g. ('governorate', 'north', 'en') → "North Lebanon". */
+export function getLabel(dimension, value, lang = 'en') {
+  if (dimension === 'year') return String(value);
+  const { label } = CATEGORIES_BY_DIMENSION[dimension][value];
+  return label[lang] ?? label.en;
+}
+
+/** The short label of a filter value, for narrow charts. */
+export function getMobileLabel(dimension, value, lang = 'en') {
+  const { mobileLabel } = CATEGORIES_BY_DIMENSION[dimension][value];
+  return mobileLabel[lang] ?? mobileLabel.en;
+}
+
+/** The detailed type of an establishment, e.g. 'Ski school', in the given language. */
+export function getTypeLabel(type, lang = 'en') {
+  return TYPES[type]?.[lang] ?? type;
 }

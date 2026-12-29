@@ -1,5 +1,6 @@
 import establishmentsData from '../data/establishments.json';
 import { CLASSIFICATION_KEYS, GOVERNORATES } from '../constants/categories';
+import { LANGUAGES } from '../i18n';
 
 /** Lower-cases text and unifies Arabic letter variants, so searches are forgiving. */
 export function normalizeText(text) {
@@ -19,7 +20,8 @@ function buildSearchText(establishment) {
     street,
     city,
     licenceNumber,
-    GOVERNORATES[governorate].label,
+    GOVERNORATES[governorate].label.en,
+    GOVERNORATES[governorate].label.ar,
   ];
   return normalizeText(fields.join(' '));
 }
@@ -42,30 +44,47 @@ const getSortableNumber = ({ licenceNumber }) => Number(licenceNumber) || Infini
 
 const compareNumbers = (a, b) => (a === b ? 0 : a - b);
 
+/**
+ * `label` is a key of the interface texts in src/i18n.js.
+ * `compare(a, b, lang)`: names sort by the name shown in that language.
+ */
 export const SORT_OPTIONS = {
-  oldest: { label: 'Oldest first', compare: compareByDate },
-  newest: { label: 'Newest first', compare: (a, b) => compareByDate(b, a) },
-  name: { label: 'Name', compare: (a, b) => a.nameEn.localeCompare(b.nameEn) },
+  oldest: { label: 'sortOldest', compare: compareByDate },
+  newest: { label: 'sortNewest', compare: (a, b) => compareByDate(b, a) },
+  name: {
+    label: 'sortName',
+    compare: (a, b, lang) =>
+      lang === 'ar' ? a.nameAr.localeCompare(b.nameAr, 'ar') : a.nameEn.localeCompare(b.nameEn),
+  },
   classification: {
-    label: 'Classification',
+    label: 'sortClassification',
     compare: (a, b) =>
       CLASSIFICATION_KEYS.indexOf(a.classification) - CLASSIFICATION_KEYS.indexOf(b.classification),
   },
   licenceNumber: {
-    label: 'Licence no.',
+    label: 'sortLicenceNumber',
     compare: (a, b) => compareNumbers(getSortableNumber(a), getSortableNumber(b)),
   },
 };
 
-export function sortEstablishments(establishments, sortKey) {
-  return [...establishments].sort(SORT_OPTIONS[sortKey].compare);
+export function sortEstablishments(establishments, sortKey, lang = 'en') {
+  const { compare } = SORT_OPTIONS[sortKey];
+  return [...establishments].sort((a, b) => compare(a, b, lang));
 }
 
-/** Formats "2008-07-07" as "7 Jul 2008". Returns null when the date is missing. */
-export function formatDate(isoDate) {
+/** The establishment's name in the given language. */
+export const getName = (establishment, lang) =>
+  lang === 'ar' ? establishment.nameAr || establishment.nameEn : establishment.nameEn;
+
+/** The name in the other language, shown smaller under the main one. */
+export const getOtherName = (establishment, lang) =>
+  lang === 'ar' ? establishment.nameEn : establishment.nameAr;
+
+/** Formats "2008-07-07" as "7 Jul 2008" (or "7 تموز 2008"). Returns null when the date is missing. */
+export function formatDate(isoDate, lang = 'en') {
   if (!isoDate) return null;
   // Noon avoids the date shifting a day in time zones behind UTC.
-  return new Date(`${isoDate}T12:00`).toLocaleDateString('en-GB', {
+  return new Date(`${isoDate}T12:00`).toLocaleDateString(LANGUAGES[lang].locale, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',

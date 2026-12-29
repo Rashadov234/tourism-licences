@@ -9,6 +9,7 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
+  gap: 20px;
   min-height: 28px;
 }
 
@@ -78,6 +79,10 @@
   inset: 0 0 auto;
   height: 4px;
   background: linear-gradient(to right, var(--card-color), transparent);
+}
+
+[dir='rtl'] .page-card::before {
+  background: linear-gradient(to left, var(--card-color), transparent);
 }
 
 .page-card:hover,

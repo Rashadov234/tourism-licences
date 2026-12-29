@@ -35,7 +35,7 @@
 .room__close {
   position: absolute;
   top: 16px;
-  right: 16px;
+  inset-inline-end: 16px;
   width: 44px;
   height: 44px;
   padding: 0;
@@ -47,7 +47,7 @@
   font-size: 27px;
 }
 
-.room__name-ar {
+.room__name-other {
   margin-top: 2px;
   color: var(--muted);
   font-size: 19px;

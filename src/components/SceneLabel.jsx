@@ -1,3 +1,5 @@
+import { useI18n } from '../i18n';
+
 /**
  * A clickable label inside a scene: the name of a category and how many of its
  * windows are lit. Clicking it filters by that category.
@@ -13,6 +15,7 @@ export default function SceneLabel({
   filters,
   children,
 }) {
+  const { dir } = useI18n();
   const isSelected = filters.isSelected(dimension, value);
   const selectedClass = isSelected ? 'scene-label--selected' : '';
 
@@ -21,6 +24,7 @@ export default function SceneLabel({
       type="button"
       className={`scene-label scene-label--${align} ${selectedClass}`}
       style={{ left: x, top: y }}
+      dir={dir}
       aria-pressed={isSelected}
       onClick={() => filters.toggle(dimension, value)}
     >

@@ -1,4 +1,5 @@
-import { CLASSIFICATIONS, CLASSIFICATION_KEYS } from '../constants/categories';
+import { CLASSIFICATION_KEYS, getLabel, getMobileLabel } from '../constants/categories';
+import { useI18n } from '../i18n';
 import SceneLabel from '../components/SceneLabel';
 import { byGroupName, getEstablishments, isCompact } from './sceneHelpers';
 
@@ -95,9 +96,11 @@ function Scenery({ layout }) {
 
 function Labels({ layout, filters }) {
   const { compact, floorHeight, floors } = layout;
+  const { lang } = useI18n();
 
   return floors.map(({ classification, y }) => {
-    const { label, mobileLabel } = CLASSIFICATIONS[classification];
+    const label = getLabel('classification', classification, lang);
+    const mobileLabel = getMobileLabel('classification', classification, lang);
     return (
       <SceneLabel
         key={classification}

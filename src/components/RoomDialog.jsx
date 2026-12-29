@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { prefersReducedMotion } from '../utils/motion';
 import { getWindowElementId } from './EstablishmentWindows';
 import RoomDetails from './RoomDetails';
+import { useI18n } from '../i18n';
 
 const GROW_MS = 480;
 
@@ -36,6 +37,7 @@ function bounceWindow(scope, establishmentId) {
 
 /** The establishment's details, grown out of the window that was clicked. */
 export default function RoomDialog({ room, onStep, onOpenCategory, onClose }) {
+  const { dir } = useI18n();
   const dialogRef = useRef(null);
   const contentRef = useRef(null);
 
@@ -65,9 +67,12 @@ export default function RoomDialog({ room, onStep, onOpenCategory, onClose }) {
     if (event.target === dialogRef.current) close();
   };
 
+  // "Next" sits on the side reading goes towards: right in English, left in Arabic.
   const handleKeyDown = (event) => {
-    if (event.key === 'ArrowRight') onStep(1);
-    if (event.key === 'ArrowLeft') onStep(-1);
+    const forward = dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+    const backward = dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
+    if (event.key === forward) onStep(1);
+    if (event.key === backward) onStep(-1);
   };
 
   const establishment = room?.establishment;

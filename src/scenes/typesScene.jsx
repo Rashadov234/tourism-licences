@@ -1,4 +1,5 @@
-import { GROUP_KEYS, GROUPS } from '../constants/categories';
+import { getLabel, getMobileLabel, GROUP_KEYS } from '../constants/categories';
+import { useI18n } from '../i18n';
 import SceneLabel from '../components/SceneLabel';
 import { TOTAL } from '../utils/establishments';
 import { getEstablishments, isCompact, SceneText } from './sceneHelpers';
@@ -86,6 +87,7 @@ function computeLayout({ width, height }) {
 }
 
 function Scenery({ layout }) {
+  const { t } = useI18n();
   const { compact, ticks, plotTop, plotBottom } = layout;
   // On small stages only every other number fits under the axis.
   const isTickLabelled = (index) => !compact || index % 2 === 0;
@@ -124,7 +126,7 @@ function Scenery({ layout }) {
         fontWeight="600"
         fill="#64748b"
       >
-        licences, five to a column
+        {t('typesAxis')}
       </SceneText>
     </>
   );
@@ -132,9 +134,11 @@ function Scenery({ layout }) {
 
 function Labels({ layout, filters }) {
   const { compact, namesAbove, plotLeft, barHeight, bars } = layout;
+  const { lang } = useI18n();
 
   return bars.map(({ group, y, count, end }) => {
-    const { label, mobileLabel } = GROUPS[group];
+    const label = getLabel('group', group, lang);
+    const mobileLabel = getMobileLabel('group', group, lang);
     return (
       <div key={group}>
         <SceneLabel

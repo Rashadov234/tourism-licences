@@ -8,7 +8,8 @@ import TopStrip from './components/TopStrip';
 import { getPageForView, HOME_PATH, PAGES } from './constants/pages';
 import { getViewForDimension, VIEWS } from './constants/views';
 import { useFilters } from './hooks/useFilters';
-import { followLink, useRoute } from './hooks/useRoute';
+import { buildUrl, followLink, useRoute } from './hooks/useRoute';
+import { LANGUAGES, LangContext, pick, useI18n } from './i18n';
 import { ESTABLISHMENTS, sortEstablishments } from './utils/establishments';
 
 const PAGE_SIZE = 12;
@@ -19,16 +20,19 @@ const PAIRED_VIEWS = ['grades', 'types'];
 
 /** One view in a section of its own: heading, colour key and filters, then the stage. */
 function ViewSection({ view, sectionRef, filters, liftFloor, onOpenRoom, isPaired = false }) {
+  const { lang } = useI18n();
+  const title = pick(VIEWS[view].title, lang);
+
   return (
     <section
       id={view}
       ref={sectionRef}
       className={isPaired ? 'view-section' : 'container view-section'}
-      aria-label={VIEWS[view].title}
+      aria-label={title}
     >
       <header className="view-section__header">
-        <h2 className="section-title">{VIEWS[view].title}</h2>
-        <p className="view-section__description">{VIEWS[view].description}</p>
+        <h2 className="section-title">{title}</h2>
+        <p className="view-section__description">{pick(VIEWS[view].description, lang)}</p>
       </header>
       <FilterBar filters={filters} />
       <Stage view={view} filters={filters} liftFloor={liftFloor} onOpenRoom={onOpenRoom} />
@@ -36,8 +40,23 @@ function ViewSection({ view, sectionRef, filters, liftFloor, onOpenRoom, isPaire
   );
 }
 
+/** "Back to the overview", at the top of each subpage. */
+function BackLink({ lang, onClick }) {
+  const { t } = useI18n();
+  return (
+    <a
+      href={buildUrl(lang, HOME_PATH)}
+      className="back-link"
+      onClick={(event) => followLink(event, onClick)}
+    >
+      {t('backToOverview')}
+    </a>
+  );
+}
+
 export default function App() {
-  const { route, navigate } = useRoute();
+  const { route, navigate, switchLang } = useRoute();
+  const { lang } = route;
   const filters = useFilters();
   const [sortKey, setSortKey] = useState('oldest');
   const [visibleRows, setVisibleRows] = useState(PAGE_SIZE);
@@ -48,8 +67,8 @@ export default function App() {
   const sectionRefs = useRef({});
 
   const sortedEstablishments = useMemo(
-    () => sortEstablishments(filters.litEstablishments, sortKey),
-    [filters.litEstablishments, sortKey],
+    () => sortEstablishments(filters.litEstablishments, sortKey, lang),
+    [filters.litEstablishments, sortKey, lang],
   );
 
   // On every navigation: go to the section named by the hash, or to the top of the page.
@@ -58,12 +77,17 @@ export default function App() {
     const section = sectionRefs.current[route.hash];
     if (section) section.scrollIntoView();
     else window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [route]);
+    // Only a navigation moves the page; switching language keeps the reader where they are.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [route.id]);
 
   useEffect(() => {
-    const { title } = PAGES[route.path];
-    document.title = route.path === HOME_PATH ? title : `${title} · ${PAGES[HOME_PATH].title}`;
-  }, [route.path]);
+    const title = pick(PAGES[route.path].title, lang);
+    const siteTitle = pick(PAGES[HOME_PATH].title, lang);
+    document.title = route.path === HOME_PATH ? title : `${title} · ${siteTitle}`;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = LANGUAGES[lang].dir;
+  }, [route.path, lang]);
 
   const toggleFilter = (dimension, value) => {
     const isSwitchingOn = !filters.isSelected(dimension, value);
@@ -134,15 +158,7 @@ export default function App() {
     />
   );
 
-  const backLink = (
-    <a
-      href={HOME_PATH}
-      className="back-link"
-      onClick={(event) => followLink(event, navigate, HOME_PATH)}
-    >
-      ← Back to the overview
-    </a>
-  );
+  const backLink = <BackLink lang={lang} onClick={() => navigate(HOME_PATH)} />;
 
   const renderPage = () => {
     if (route.path === '/years') {
@@ -186,8 +202,8 @@ export default function App() {
   };
 
   return (
-    <>
-      <TopStrip />
+    <LangContext.Provider value={lang}>
+      <TopStrip route={route} onSwitchLang={switchLang} />
       <main>{renderPage()}</main>
 
       <RoomDialog
@@ -196,6 +212,6 @@ export default function App() {
         onOpenCategory={openCategoryFromRoom}
         onClose={() => setRoom(null)}
       />
-    </>
+    </LangContext.Provider>
   );
 }

@@ -1,4 +1,5 @@
 import { YEARS } from '../constants/categories';
+import { useI18n } from '../i18n';
 import { byGroupOrder, getEstablishments, isCompact, SceneText } from './sceneHelpers';
 
 /**
@@ -82,6 +83,7 @@ function Scenery({ layout }) {
 
 function Labels({ layout, filters }) {
   const { compact, baselineY, bars } = layout;
+  const { t } = useI18n();
 
   return bars.map(({ year, center, count, top, isYearVisible }) => {
     const isSelected = filters.isSelected('year', year);
@@ -98,7 +100,7 @@ function Labels({ layout, filters }) {
           type="button"
           className={classNames.filter(Boolean).join(' ')}
           style={{ left: center, top: baselineY + 6 }}
-          aria-label={`${year}: ${count} licences`}
+          aria-label={t('yearLabel', { year, count })}
           aria-pressed={isSelected}
           onClick={() => filters.toggle('year', year)}
         >

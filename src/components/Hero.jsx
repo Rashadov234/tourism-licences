@@ -1,27 +1,30 @@
 import { PAGES } from '../constants/pages';
-import { followLink } from '../hooks/useRoute';
+import { buildUrl, followLink } from '../hooks/useRoute';
+import { pick, useI18n } from '../i18n';
 
 const SUBPAGES = Object.entries(PAGES).filter(([, page]) => page.card);
 
 /** The overview's banner: the headline, then one card per subpage. */
 export default function Hero({ onNavigate }) {
+  const { lang, t } = useI18n();
+
   return (
     <header className="hero">
       <div className="container hero__inner">
-        <h1 className="hero__title">137 tourism licences. Half are in Mount Lebanon</h1>
+        <h1 className="hero__title">{t('headline')}</h1>
 
-        <nav className="hero__pages" aria-label="More pages">
+        <nav className="hero__pages" aria-label={t('morePages')}>
           {SUBPAGES.map(([path, { title, card }]) => (
             <a
               key={path}
-              href={path}
+              href={buildUrl(lang, path)}
               className="page-card"
               style={{ '--card-color': card.color }}
-              onClick={(event) => followLink(event, onNavigate, path)}
+              onClick={(event) => followLink(event, () => onNavigate(path))}
             >
-              <b className="page-card__title">{title}</b>
-              <span className="page-card__caption">{card.caption}</span>
-              <span className="page-card__action">Open page</span>
+              <b className="page-card__title">{pick(title, lang)}</b>
+              <span className="page-card__caption">{pick(card.caption, lang)}</span>
+              <span className="page-card__action">{t('openPage')}</span>
             </a>
           ))}
         </nav>

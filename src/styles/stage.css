@@ -1,4 +1,8 @@
-/* The stage, its layers and the 137 windows. */
+/*
+ * The stage, its layers and the 137 windows.
+ * Charts are drawn left to right in both languages (see Stage.jsx), so the
+ * positions below use left/right on purpose.
+ */
 
 .stage {
   position: relative;
