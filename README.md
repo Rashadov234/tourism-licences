@@ -1,0 +1,70 @@
+# Lebanon tourism licences
+
+An interactive look at 137 tourism establishments licensed in Lebanon between 2000 and 2019.
+Built with React and Vite. No other runtime dependencies.
+
+Data: [Gherbal Initiative](https://elgherbal.org/en/dashboards/2).
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 22.12 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+The page opens at http://localhost:5173.
+
+| Command           | What it does                          |
+| ----------------- | ------------------------------------- |
+| `npm run dev`     | Starts the site and reloads on save   |
+| `npm run build`   | Creates the production site in `dist` |
+| `npm run preview` | Serves the production build locally   |
+| `npm run lint`    | Checks the code for mistakes          |
+
+## Put it on Vercel
+
+1. Push this folder to a GitHub repository.
+2. On vercel.com choose **Add New → Project** and import the repository.
+3. Vercel detects Vite by itself. Keep the settings and press **Deploy**.
+
+Or from the terminal, inside this folder: `npx vercel`.
+
+## Where things are
+
+```
+src/
+  App.jsx        Page layout and the state shared between its parts
+  data/          The registry and the map shapes (JSON)
+  constants/     Categories, views, story cards and key figures: most texts are here
+  scenes/        One file per view: where the windows go and what is drawn behind them
+  components/    The parts of the page
+  hooks/         Filters, navigation, stage size and scenery transition
+  utils/         Sorting, searching, formatting
+  styles/        One CSS file per part of the page; colours are in base.css
+```
+
+## How the stage works
+
+The 137 windows are ordinary buttons that are never re-created. Each scene has a
+`computeLayout({ width, height })` function that returns a position for every establishment.
+When the view changes, the windows get new positions and a CSS transition moves them.
+
+- `components/Stage.jsx` puts the layers together.
+- `scenes/index.js` describes what a scene file must export.
+
+## Common changes
+
+| To change…                      | Edit                              |
+| ------------------------------- | --------------------------------- |
+| A title or description of a view | `src/constants/views.js`          |
+| The four cards at the top        | `src/constants/shortcuts.js`      |
+| Colours                          | `src/styles/base.css`; window colours in `src/constants/categories.js` |
+| An establishment                 | `src/data/establishments.json`    |
+
+Three things are drawn for exactly today's data. If rows are added or removed, also update:
+
+- the building grid in `receptionScene.jsx` (137 windows) and `typesScene.jsx` (113 hotels)
+- `windowPoints` in `lebanonMap.json`, one point per establishment outside Beirut
+- the numbers written in the texts in `src/constants` and `src/components/Hero.jsx`

@@ -1,0 +1,248 @@
+/* The stage, its layers and the 137 windows. */
+
+.stage-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  align-items: stretch;
+  gap: 16px;
+  padding-bottom: 20px;
+  scroll-margin-top: 8px;
+}
+
+.stage {
+  position: relative;
+  height: 590px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #eef8fb, #fff 75%);
+}
+
+.stage__scenery {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.35s;
+}
+
+.stage__labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.stage__scenery.is-faded-out,
+.stage__labels.is-faded-out {
+  opacity: 0;
+}
+
+/* ---------- Labels ---------- */
+
+.scene-label {
+  position: absolute;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.scene-label--center {
+  transform: translateX(-50%);
+}
+
+.scene-label--right {
+  transform: translateX(-100%);
+}
+
+.scene-label:hover {
+  background: #fff;
+  box-shadow: 0 2px 8px #1018281f;
+}
+
+.scene-label__count {
+  color: var(--accent-deep);
+  font-weight: 800;
+}
+
+.scene-label.scene-label--selected {
+  background: var(--navy);
+  color: #fff;
+}
+
+.scene-label--selected .scene-label__count {
+  color: #fff;
+}
+
+.tower-count {
+  position: absolute;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+  transform: translateX(-50%);
+}
+
+.map-district {
+  fill: #d9e8ef;
+  stroke: #fff;
+  stroke-width: 1.5;
+  cursor: pointer;
+  transition: fill 0.3s;
+}
+
+.map-district:hover {
+  fill: #c5dde7;
+}
+
+.map-district.map-district--selected {
+  fill: #9fd2df;
+}
+
+/* ---------- Windows ---------- */
+
+/* Position, size, --window-color and --move-delay are set in EstablishmentWindows.jsx. */
+.window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background-color: var(--window-color);
+  transition:
+    transform 0.8s cubic-bezier(0.3, 0.9, 0.25, 1) var(--move-delay, 0s),
+    width 0.6s var(--move-delay, 0s),
+    height 0.6s var(--move-delay, 0s),
+    background-color 0.35s,
+    opacity 0.35s;
+}
+
+.window--off {
+  background-color: #d5e0e8;
+  opacity: 0.6;
+}
+
+.window:hover,
+.window:focus-visible {
+  z-index: 5;
+  outline: 3px solid var(--navy);
+  outline-offset: 1px;
+  filter: brightness(1.12);
+}
+
+/* Reception and Type: draws the cross of a window frame. */
+.stage--framed-windows .window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#fff, #fff) center / 1.5px 100% no-repeat,
+    linear-gradient(#fff, #fff) 0 42% / 100% 1.5px no-repeat;
+  opacity: 0.55;
+}
+
+/* Legibility: broken lines for medium rows, dashed red outlines for low ones. */
+.stage--paper .window--medium:not(.window--off) {
+  background: repeating-linear-gradient(90deg, var(--window-color) 0 7px, #fff 7px 11px);
+}
+
+.stage--paper .window--low {
+  border: 1.5px dashed var(--red-ink);
+  background: #fff;
+}
+
+/* ---------- Lift ---------- */
+
+.lift {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 38px;
+  border-radius: 5px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.9s cubic-bezier(0.5, 0, 0.2, 1),
+    opacity 0.3s;
+}
+
+.stage--with-lift .lift {
+  opacity: 1;
+}
+
+/* The cable. */
+.lift::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  height: 600px;
+  border-left: 2px solid #9fb0c2;
+}
+
+/* ---------- Tooltip ---------- */
+
+.window-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 9;
+  max-width: 230px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.window-tooltip--visible {
+  opacity: 1;
+}
+
+.window-tooltip__name {
+  display: block;
+  font-size: 14.5px;
+}
+
+@media (max-width: 940px) {
+  .stage-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .stage {
+    height: 480px;
+  }
+
+  .scene-label {
+    padding: 2px 3px;
+    font-size: 13px;
+  }
+
+  .tower-count {
+    font-size: 13px;
+  }
+}
+
+/* Set from the stage width in yearsScene.jsx, so it wins at any screen size. */
+.scene-label.scene-label--compact-year {
+  padding: 3px 0;
+  font-size: 12px;
+}

@@ -1,0 +1,123 @@
+/* The row of six views, the colour key and the filter chips. */
+
+.view-nav {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  padding-block: 22px 14px;
+}
+
+.view-nav__button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  font-size: clamp(15px, 1.7vw, 20px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.view-nav__button:hover {
+  background: var(--tint);
+}
+
+.view-nav__name {
+  position: relative;
+  padding-inline-start: 11px;
+}
+
+.view-nav__name::before {
+  content: '';
+  position: absolute;
+  inset: 0.12em auto 0.12em 0;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--accent-gradient);
+}
+
+.view-nav__icon {
+  width: 48px;
+  height: 48px;
+  padding: 13px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: 0.25s;
+}
+
+.view-nav__button[aria-pressed='true'] .view-nav__icon {
+  background: var(--accent-gradient-deep);
+  box-shadow: 0 6px 16px #0c9fc14d;
+  color: #fff;
+  transform: translateY(2px);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+}
+
+.color-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  color: var(--body);
+  font-size: 13.5px;
+}
+
+.color-key__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.color-key__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-chips .pill {
+  font-size: 14.5px;
+}
+
+.filter-chips .pill--active {
+  border-color: transparent;
+  background: var(--accent-gradient-deep);
+  color: #fff;
+}
+
+.filter-chips .pill--clear {
+  border-color: var(--line-strong);
+}
+
+@media (max-width: 600px) {
+  .view-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .view-nav__icon {
+    width: 42px;
+    height: 42px;
+    padding: 11px;
+  }
+}

@@ -1,0 +1,136 @@
+/* Design tokens, element defaults and the few shared classes. */
+
+:root {
+  color-scheme: light only;
+
+  --navy: #1e3a5f;
+  --accent: #0c9fc1;
+  --accent-light: #5bb2c6;
+  --accent-deep: #0a7f9c;
+  --accent-soft: #e8f4f8;
+  --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-light));
+  --accent-gradient-deep: linear-gradient(135deg, var(--accent-deep), var(--accent));
+  --accent-glow: 0 4px 12px #0c9fc124;
+
+  --tint: #f8fbfc;
+  --body: #475569;
+  --muted: #64748b;
+  --line: #eef2f6;
+  --line-strong: #e3ebf1;
+
+  --green: #57b384;
+  --purple: #9a89cf;
+  --orange: #f59e0b;
+  --red: #df8080;
+  --red-ink: #b34b4b;
+  --red-soft: #fdeeee;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  background: #fff;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--navy);
+  font:
+    16px/1.6 Cairo,
+    Tajawal,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+a {
+  color: var(--accent-deep);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+.box {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 2px #1018280a;
+}
+
+/* Heading with the short vertical bar on its left. */
+.section-title {
+  position: relative;
+  padding-inline-start: 15px;
+  font-size: clamp(25px, 3.2vw, 36px);
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  inset: 0.16em auto 0.16em 0;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-light));
+}
+
+.pill {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 700;
+}
+
+.pill:hover {
+  border-color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 16px;
+  }
+}

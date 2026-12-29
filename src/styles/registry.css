@@ -1,0 +1,123 @@
+/* The searchable list of all establishments. */
+
+.registry {
+  padding-block: 44px;
+  border-block: 1px solid var(--line);
+  background: var(--tint);
+}
+
+.registry__summary {
+  color: var(--muted);
+}
+
+.registry__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 14px;
+}
+
+.registry__search,
+.registry__sort {
+  min-height: 46px;
+  padding: 8px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.registry__search {
+  flex: 1 1 260px;
+}
+
+.registry__list {
+  overflow: hidden;
+}
+
+.registry__empty {
+  padding: 24px;
+}
+
+.registry__more {
+  margin-top: 14px;
+}
+
+.registry-row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 2fr) minmax(0, 1.3fr) minmax(0, 1fr) 110px 92px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 11px 18px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: start;
+  transition:
+    background 0.2s,
+    padding 0.2s;
+}
+
+.registry-row:hover {
+  padding-inline-start: 24px;
+  background: var(--accent-soft);
+}
+
+.registry-row__number {
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.registry-row__name {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.registry-row__name-ar {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.legibility-badge {
+  justify-self: start;
+  padding: 1px 10px;
+  border-radius: 13px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.legibility-badge--medium {
+  background: #fef4e0;
+  color: #8f5a00;
+}
+
+.legibility-badge--low {
+  background: var(--red-soft);
+  color: var(--red-ink);
+}
+
+@media (max-width: 760px) {
+  .registry-row {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    padding: 12px 14px;
+  }
+
+  .registry-row__detail {
+    grid-column: 2 / -1;
+    color: var(--body);
+    font-size: 14px;
+  }
+
+  .legibility-badge {
+    grid-row: 1;
+    grid-column: 3;
+  }
+}

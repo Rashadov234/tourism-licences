@@ -1,0 +1,161 @@
+/* The dialog with one establishment's details, and the door in front of it. */
+
+.room {
+  width: min(520px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: var(--navy);
+  perspective: 1600px;
+}
+
+.room::backdrop {
+  background: #1e3a5f8c;
+  animation: room-backdrop-in 0.3s;
+}
+
+@keyframes room-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.room__content {
+  max-height: calc(100dvh - 24px);
+  padding: 24px;
+  overflow: auto;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 20px 50px #1018284d;
+}
+
+.room__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 20px;
+}
+
+.room__name {
+  padding-inline-end: 44px;
+  font-size: 27px;
+}
+
+.room__name-ar {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.room__stars {
+  color: var(--orange);
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.room__facts {
+  display: grid;
+  grid-template-columns: minmax(96px, 150px) minmax(0, 1fr);
+  margin-top: 14px;
+  font-size: 15.5px;
+}
+
+.room__facts dt,
+.room__facts dd {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.room__facts dt {
+  padding-inline-end: 12px;
+  color: var(--muted);
+}
+
+.room__facts dd {
+  font-weight: 700;
+}
+
+.room__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.room__footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.room__footer .pill {
+  padding-inline: 13px;
+  white-space: nowrap;
+}
+
+.room__position {
+  margin-inline: auto;
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* ---------- Door ---------- */
+
+.room__door {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 0 0 14px #ffffff26,
+    inset 0 0 0 16px #ffffff40;
+  color: #fff;
+  backface-visibility: hidden;
+  pointer-events: none;
+  transform-origin: left;
+}
+
+/* The handle. */
+.room__door::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 34px;
+  width: 16px;
+  height: 52px;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.room__door-number {
+  padding: 8px 26px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.room__door-name {
+  margin-top: 10px;
+  padding: 0 30px;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+}
