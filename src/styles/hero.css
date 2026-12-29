@@ -142,6 +142,21 @@
   }
 }
 
+@media (max-width: 600px) {
+  .page-card__caption {
+    font-size: 13.5px;
+  }
+
+  /* A larger tap target for the language switch. */
+  .top-strip__inner {
+    min-height: 40px;
+  }
+
+  .top-strip__lang {
+    padding: 8px 0;
+  }
+}
+
 /* Very narrow: the button drops below the text. */
 @media (max-width: 420px) {
   .page-card {

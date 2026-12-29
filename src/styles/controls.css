@@ -119,3 +119,24 @@
 .crumbs + .registry {
   padding-top: 40px;
 }
+
+@media (max-width: 600px) {
+  .crumbs {
+    gap: 10px 14px;
+  }
+
+  .crumbs__back {
+    min-height: 40px;
+    padding: 6px 16px;
+    font-size: 14px;
+  }
+
+  .crumbs__trail {
+    font-size: 14px;
+  }
+
+  .crumbs + .view-section,
+  .crumbs + .registry {
+    padding-top: 28px;
+  }
+}

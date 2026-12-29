@@ -138,6 +138,11 @@
     display: none;
   }
 
+  /* The sort menu sits on its own line under the search box: give it the full width. */
+  .registry__sort {
+    flex: 1 1 100%;
+  }
+
   .registry-row {
     grid-template-columns: 44px minmax(0, 1fr) auto;
     gap: 4px 10px;

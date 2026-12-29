@@ -35,7 +35,7 @@ export default function Stage({ view, filters, onOpenRoom }) {
   return (
     <div
       ref={stageRef}
-      className={`box stage ${scene.stageClass ?? ''}`}
+      className={`box stage stage--${view} ${scene.stageClass ?? ''}`}
       dir="ltr"
       onPointerOver={updateTooltip}
       onFocus={updateTooltip}

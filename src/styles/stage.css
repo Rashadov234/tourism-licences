@@ -165,6 +165,20 @@
     height: 480px;
   }
 
+  /*
+   * Phone heights fitted to each chart. The map is as wide as the screen allows, so its
+   * height follows its width instead of leaving empty sea above and below.
+   */
+  .stage--map {
+    height: auto;
+    aspect-ratio: 11 / 10;
+  }
+
+  /* Shorter, so a licence is closer to a square than a tall sliver. */
+  .stage--years {
+    height: 360px;
+  }
+
   .scene-label {
     padding: 2px 3px;
     font-size: 13px;
