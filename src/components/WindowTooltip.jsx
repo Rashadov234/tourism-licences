@@ -21,7 +21,7 @@ function getTooltipPosition(tooltip, windowElement, stage) {
 }
 
 export default function WindowTooltip({ windowElement, isVisible, stageRef }) {
-  const { lang, dir } = useI18n();
+  const { lang, dir, t } = useI18n();
   const tooltipRef = useRef(null);
   const establishment =
     windowElement && ESTABLISHMENTS.find(({ id }) => id === windowElement.dataset.establishmentId);
@@ -46,7 +46,7 @@ export default function WindowTooltip({ windowElement, isVisible, stageRef }) {
             getLabel('classification', establishment.classification, lang),
             getLabel('governorate', establishment.governorate, lang),
             establishment.year,
-          ].join(lang === 'ar' ? '، ' : ', ')}
+          ].join(t('listSeparator'))}
         </>
       )}
     </div>

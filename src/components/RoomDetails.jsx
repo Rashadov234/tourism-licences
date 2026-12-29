@@ -70,7 +70,7 @@ export default function RoomDetails({
         </Fact>
         <Fact label={t('factYear')}>{renderCategoryLink('year', establishment.year)}</Fact>
         <Fact label={t('factType')}>
-          {renderCategoryLink('group', getTypeLabel(establishment.type, lang))}
+          {renderCategoryLink('typeGroup', getTypeLabel(establishment.type, lang))}
         </Fact>
         <Fact label={t('factClassification')}>
           {renderCategoryLink(

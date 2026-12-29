@@ -19,7 +19,7 @@ const SHOW_MORE_STEP = 24;
 const PAIRED_VIEWS = ['grades', 'types'];
 
 /** One view in a section of its own: heading, colour key and filters, then the stage. */
-function ViewSection({ view, sectionRef, filters, liftFloor, onOpenRoom, isPaired = false }) {
+function ViewSection({ view, sectionRef, filters, onOpenRoom, isPaired = false }) {
   const { lang } = useI18n();
   const title = pick(VIEWS[view].title, lang);
 
@@ -35,7 +35,7 @@ function ViewSection({ view, sectionRef, filters, liftFloor, onOpenRoom, isPaire
         <p className="view-section__description">{pick(VIEWS[view].description, lang)}</p>
       </header>
       <FilterBar filters={filters} />
-      <Stage view={view} filters={filters} liftFloor={liftFloor} onOpenRoom={onOpenRoom} />
+      <Stage view={view} filters={filters} onOpenRoom={onOpenRoom} />
     </section>
   );
 }
@@ -60,7 +60,6 @@ export default function App() {
   const filters = useFilters();
   const [sortKey, setSortKey] = useState('oldest');
   const [visibleRows, setVisibleRows] = useState(PAGE_SIZE);
-  const [liftFloor, setLiftFloor] = useState('3-star');
   // The open room: { establishment, neighbours, originElement, scope }, or null.
   const [room, setRoom] = useState(null);
   // One ref per section, keyed by view.
@@ -86,12 +85,10 @@ export default function App() {
     const siteTitle = pick(PAGES[HOME_PATH].title, lang);
     document.title = route.path === HOME_PATH ? title : `${title} · ${siteTitle}`;
     document.documentElement.lang = lang;
-    document.documentElement.dir = LANGUAGES[lang].dir;
+    document.documentElement.dir = LANGUAGES[lang].direction;
   }, [route.path, lang]);
 
   const toggleFilter = (dimension, value) => {
-    const isSwitchingOn = !filters.isSelected(dimension, value);
-    if (dimension === 'classification' && isSwitchingOn) setLiftFloor(value);
     filters.toggle(dimension, value);
     setVisibleRows(PAGE_SIZE);
   };
@@ -104,13 +101,11 @@ export default function App() {
   /** Switches on only the given filters and goes to the view's section, on its page. */
   const openShortcut = ({ view, filters: shortcutFilters }) => {
     filters.replace(shortcutFilters);
-    if (shortcutFilters.classification) setLiftFloor(shortcutFilters.classification[0]);
     setVisibleRows(PAGE_SIZE);
     navigate(getPageForView(view), view);
   };
 
   const showRoom = (nextRoom) => {
-    if (nextRoom.scope === 'grades') setLiftFloor(nextRoom.establishment.classification);
     setRoom(nextRoom);
   };
 
@@ -152,7 +147,6 @@ export default function App() {
         sectionRefs.current[view] = element;
       }}
       filters={filterControls}
-      liftFloor={liftFloor}
       onOpenRoom={openRoom}
       isPaired={isPaired}
     />

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ESTABLISHMENTS, normalizeText } from '../utils/establishments';
 
-const NO_SELECTION = { governorate: [], year: [], classification: [], group: [], legibility: [] };
+const NO_SELECTION = { governorate: [], year: [], classification: [], typeGroup: [], legibility: [] };
 
 /**
  * Holds the selected filter values and the search text.

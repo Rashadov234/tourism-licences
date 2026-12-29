@@ -1,4 +1,4 @@
-import { getLabel, getMobileLabel, GROUP_KEYS } from '../constants/categories';
+import { getLabel, getShortLabel, GROUP_KEYS } from '../constants/categories';
 import { useI18n } from '../i18n';
 import SceneLabel from '../components/SceneLabel';
 import { TOTAL } from '../utils/establishments';
@@ -29,7 +29,7 @@ function computeLayout({ width, height }) {
   const bars = GROUP_KEYS.map((group) => ({
     group,
     // Same type side by side: deluxe and historic hotels sit together.
-    establishments: getEstablishments('group', group).sort((a, b) =>
+    establishments: getEstablishments('typeGroup', group).sort((a, b) =>
       a.type.localeCompare(b.type),
     ),
   }));
@@ -137,18 +137,18 @@ function Labels({ layout, filters }) {
   const { lang } = useI18n();
 
   return bars.map(({ group, y, count, end }) => {
-    const label = getLabel('group', group, lang);
-    const mobileLabel = getMobileLabel('group', group, lang);
+    const label = getLabel('typeGroup', group, lang);
+    const shortLabel = getShortLabel('typeGroup', group, lang);
     return (
       <div key={group}>
         <SceneLabel
-          dimension="group"
+          dimension="typeGroup"
           value={group}
           x={namesAbove ? plotLeft - 4 : 2}
           y={namesAbove ? y - 30 : y + barHeight / 2 - (compact ? 11 : 13)}
           filters={filters}
         >
-          {compact ? mobileLabel : label}
+          {compact ? shortLabel : label}
         </SceneLabel>
         <p className="bar-share" style={{ left: end + 8, top: y + barHeight / 2 - 11 }}>
           {Math.round((count / TOTAL) * 100)}%

@@ -12,8 +12,9 @@ export function getEstablishments(dimension, value) {
 }
 
 /** Sort comparers that keep windows of the same type (same colour) together. */
-export const byGroupName = (a, b) => a.group.localeCompare(b.group);
-export const byGroupOrder = (a, b) => GROUP_KEYS.indexOf(a.group) - GROUP_KEYS.indexOf(b.group);
+export const byGroupName = (a, b) => a.typeGroup.localeCompare(b.typeGroup);
+export const byGroupOrder = (a, b) =>
+  GROUP_KEYS.indexOf(a.typeGroup) - GROUP_KEYS.indexOf(b.typeGroup);
 
 export function Sun({ x, y, radius }) {
   return <circle cx={x} cy={y} r={radius} fill="#fde2ac" />;

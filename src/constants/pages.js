@@ -1,42 +1,17 @@
+import pagesData from '../data/pages.json';
+
 /**
- * The pages of the site. The key is the URL path after the language (/en/years → '/years').
+ * The pages of the site. The content lives in src/data/pages.json.
+ * Keyed here by path, the part of the URL after the language (/en/years → '/years').
  *
- * title    { en, ar }
- * views    the views shown on the page, as sections (keys of VIEWS in views.js)
- * card     how a subpage is shown on the overview's banner; --card-color is its accent
+ * sections    the views shown on the page (ids from views.json)
+ * bannerCard  how a subpage is shown on the overview's banner, or null
  */
-export const PAGES = {
-  '/': {
-    title: { en: 'Lebanon tourism licences', ar: 'رخص السياحة في لبنان' },
-    views: ['map', 'grades', 'types'],
-  },
-  '/years': {
-    title: { en: 'Licences by year', ar: 'الرخص حسب السنة' },
-    views: ['years'],
-    card: {
-      caption: {
-        en: '15 licences each in 2007 and 2009, the two tallest years',
-        ar: '15 رخصة في كل من 2007 و2009، أعلى سنتين',
-      },
-      color: 'var(--orange)',
-    },
-  },
-  '/registry': {
-    title: { en: 'The full registry', ar: 'السجل الكامل' },
-    views: [],
-    card: {
-      caption: {
-        en: 'All 137 establishments, to search and sort',
-        ar: 'جميع المنشآت الـ137، للبحث والفرز',
-      },
-      color: 'var(--purple)',
-    },
-  },
-};
+export const PAGES = Object.fromEntries(pagesData.pages.map((page) => [page.path, page]));
 
 export const HOME_PATH = '/';
 
 /** The page that shows a view, e.g. 'years' → '/years'. */
 export function getPageForView(view) {
-  return Object.keys(PAGES).find((path) => PAGES[path].views.includes(view)) ?? HOME_PATH;
+  return Object.keys(PAGES).find((path) => PAGES[path].sections.includes(view)) ?? HOME_PATH;
 }

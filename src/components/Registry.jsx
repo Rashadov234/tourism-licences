@@ -1,12 +1,6 @@
 import { getLabel, getTypeLabel, LEGIBILITY } from '../constants/categories';
 import { pick, useI18n } from '../i18n';
-import {
-  formatDate,
-  getName,
-  getOtherName,
-  SORT_OPTIONS,
-  TOTAL,
-} from '../utils/establishments';
+import { formatDate, getName, getOtherName, SORT_OPTIONS, TOTAL } from '../utils/establishments';
 
 /** Keys of the column names in src/i18n.js. */
 const COLUMNS = [
@@ -31,7 +25,7 @@ function RegistryHeader() {
 }
 
 function RegistryRow({ establishment, onOpen }) {
-  const { lang } = useI18n();
+  const { lang, t } = useI18n();
   const { licenceNumber, type, classification, governorate, legibility } = establishment;
   const classificationLabel = getLabel('classification', classification, lang);
   const otherLang = lang === 'ar' ? 'en' : 'ar';
@@ -50,9 +44,11 @@ function RegistryRow({ establishment, onOpen }) {
         </small>
       </span>
       <span className="registry-row__detail">
-        {lang === 'ar'
-          ? `${getTypeLabel(type, lang)}، ${classificationLabel}`
-          : `${type}, ${classificationLabel.toLowerCase()}`}
+        {[
+          getTypeLabel(type, lang),
+          // English writes the grade in lower case after the type: "Hotel, 3 stars".
+          lang === 'en' ? classificationLabel.toLowerCase() : classificationLabel,
+        ].join(t('listSeparator'))}
       </span>
       <span className="registry-row__detail">{getLabel('governorate', governorate, lang)}</span>
       <span className="registry-row__detail">
@@ -126,9 +122,7 @@ export default function Registry({
           {establishments.slice(0, visibleRows).map((establishment) => (
             <RegistryRow key={establishment.id} establishment={establishment} onOpen={onOpenRoom} />
           ))}
-          {establishments.length === 0 && (
-            <p className="registry__empty">{t('noMatch')}</p>
-          )}
+          {establishments.length === 0 && <p className="registry__empty">{t('noMatch')}</p>}
         </div>
 
         {hiddenRows > 0 && (

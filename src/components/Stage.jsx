@@ -3,18 +3,17 @@ import { useStageSize } from '../hooks/useStageSize';
 import { useI18n } from '../i18n';
 import { SCENES } from '../scenes';
 import EstablishmentWindows from './EstablishmentWindows';
-import Lift from './Lift';
 import WindowTooltip from './WindowTooltip';
 
 /**
  * The box where one view's 137 windows live.
  *
- * Layers, back to front: scenery (SVG), labels, lift, windows, tooltip.
+ * Layers, back to front: scenery (SVG), labels, windows, tooltip.
  * `view` also names the stage's windows (see getWindowElementId).
  * The stage is always laid out left to right, so the scenes' coordinates work in
  * both languages; the labels and tooltip inside it follow the page's language.
  */
-export default function Stage({ view, filters, liftFloor, onOpenRoom }) {
+export default function Stage({ view, filters, onOpenRoom }) {
   const { lang } = useI18n();
   const stageRef = useRef(null);
   const size = useStageSize(stageRef);
@@ -53,8 +52,6 @@ export default function Stage({ view, filters, liftFloor, onOpenRoom }) {
       <div className="stage__labels">
         {layout && Labels && <Labels layout={layout} filters={filters} />}
       </div>
-
-      {view === 'grades' && <Lift layout={layout} floor={liftFloor} />}
 
       <EstablishmentWindows
         scope={view}

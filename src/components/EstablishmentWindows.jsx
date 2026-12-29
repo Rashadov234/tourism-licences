@@ -30,7 +30,7 @@ function EstablishmentWindows({ scope, positions, litIds, lang, onOpen }) {
   return (
     <div onKeyDown={handleArrowKeys}>
       {ESTABLISHMENTS.map((establishment) => {
-        const { id, group, legibility } = establishment;
+        const { id, typeGroup, legibility } = establishment;
         const offClass = litIds.has(id) ? '' : 'window--off';
 
         return (
@@ -40,7 +40,7 @@ function EstablishmentWindows({ scope, positions, litIds, lang, onOpen }) {
             type="button"
             className={`window window--${legibility} ${offClass}`}
             style={{
-              '--window-color': GROUPS[group].color,
+              '--window-color': GROUPS[typeGroup].color,
               ...(positions && getWindowStyle(positions[id])),
             }}
             data-establishment-id={id}

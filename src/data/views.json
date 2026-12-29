@@ -1,0 +1,52 @@
+{
+  "views": [
+    {
+      "id": "map",
+      "title": {
+        "en": "Where are they?",
+        "ar": "أين تقع؟"
+      },
+      "description": {
+        "en": "Mount Lebanon holds 68, more than all the other governorates together. Two groups wait at sea: Beirut’s 24, too many for its small patch, and 14 whose address does not say where they are.",
+        "ar": "يضم جبل لبنان 68 منشأة، أكثر من جميع المحافظات الأخرى مجتمعة. مجموعتان تنتظران في البحر: منشآت بيروت الـ24، وهي أكثر مما تتسع له مساحتها الصغيرة، و14 منشأة لا يحدّد عنوانها مكانها."
+      },
+      "dimension": "governorate"
+    },
+    {
+      "id": "grades",
+      "title": {
+        "en": "By classification",
+        "ar": "حسب التصنيف"
+      },
+      "description": {
+        "en": "Each floor is a grade, top grade first. Stars are mostly for hotels; the four grades at the bottom are used mainly for pools.",
+        "ar": "كل طابق درجة، من الأعلى إلى الأدنى. النجوم للفنادق في الغالب؛ أما الدرجات الأربع في الأسفل فتُستخدم أساسًا للمسابح."
+      },
+      "dimension": "classification"
+    },
+    {
+      "id": "types",
+      "title": {
+        "en": "By type",
+        "ar": "حسب النوع"
+      },
+      "description": {
+        "en": "Each square is one licence, stacked five to a column. 113 of the 137 are hotels, counting deluxe and historic ones. The three others are a hostel, a ski school and a restaurant with a dance hall.",
+        "ar": "كل مربع رخصة واحدة، خمس رخص في كل عمود. 113 من أصل 137 فنادق، بما فيها الفاخرة والتراثية. أما الثلاث الأخرى فهي نزل شبابي ومدرسة تزلّج ومطعم مع صالة رقص."
+      },
+      "dimension": "typeGroup"
+    },
+    {
+      "id": "years",
+      "title": {
+        "en": "Licences by year",
+        "ar": "الرخص حسب السنة"
+      },
+      "description": {
+        "en": "Each column is a year, each square a licence. 2007 and 2009 tie for tallest with 15. 2003 and 2004 had two each.",
+        "ar": "كل عمود سنة، وكل مربع رخصة. تتصدّر 2007 و2009 بـ15 رخصة لكل منهما، فيما سُجّلت رخصتان فقط في كل من 2003 و2004."
+      },
+      "dimension": "year"
+    }
+  ]
+}

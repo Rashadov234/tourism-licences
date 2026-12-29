@@ -1,0 +1,52 @@
+{
+  "pages": [
+    {
+      "id": "overview",
+      "path": "/",
+      "title": {
+        "en": "Lebanon tourism licences",
+        "ar": "رخص السياحة في لبنان"
+      },
+      "sections": [
+        "map",
+        "grades",
+        "types"
+      ],
+      "bannerCard": null
+    },
+    {
+      "id": "years",
+      "path": "/years",
+      "title": {
+        "en": "Licences by year",
+        "ar": "الرخص حسب السنة"
+      },
+      "sections": [
+        "years"
+      ],
+      "bannerCard": {
+        "caption": {
+          "en": "15 licences each in 2007 and 2009, the two tallest years",
+          "ar": "15 رخصة في كل من 2007 و2009، أعلى سنتين"
+        },
+        "accentColor": "#f59e0b"
+      }
+    },
+    {
+      "id": "registry",
+      "path": "/registry",
+      "title": {
+        "en": "The full registry",
+        "ar": "السجل الكامل"
+      },
+      "sections": [],
+      "bannerCard": {
+        "caption": {
+          "en": "All 137 establishments, to search and sort",
+          "ar": "جميع المنشآت الـ137، للبحث والفرز"
+        },
+        "accentColor": "#9a89cf"
+      }
+    }
+  ]
+}

@@ -84,7 +84,7 @@ export const getOtherName = (establishment, lang) =>
 export function formatDate(isoDate, lang = 'en') {
   if (!isoDate) return null;
   // Noon avoids the date shifting a day in time zones behind UTC.
-  return new Date(`${isoDate}T12:00`).toLocaleDateString(LANGUAGES[lang].locale, {
+  return new Date(`${isoDate}T12:00`).toLocaleDateString(LANGUAGES[lang].dateLocale, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',

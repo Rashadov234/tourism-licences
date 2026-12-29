@@ -1,5 +1,5 @@
 import lebanonMap from '../data/lebanonMap.json';
-import { getLabel, getMobileLabel } from '../constants/categories';
+import { getLabel, getShortLabel } from '../constants/categories';
 import { useI18n } from '../i18n';
 import SceneLabel from '../components/SceneLabel';
 import { byGroupName, getEstablishments, isCompact } from './sceneHelpers';
@@ -150,7 +150,7 @@ function Labels({ layout, filters }) {
   const { lang } = useI18n();
   return layout.labels.map(({ governorate, x, y, align }) => {
     const label = getLabel('governorate', governorate, lang);
-    const mobileLabel = getMobileLabel('governorate', governorate, lang);
+    const shortLabel = getShortLabel('governorate', governorate, lang);
     return (
       <SceneLabel
         key={governorate}
@@ -161,7 +161,7 @@ function Labels({ layout, filters }) {
         align={align}
         filters={filters}
       >
-        {layout.compact ? mobileLabel : label}
+        {layout.compact ? shortLabel : label}
       </SceneLabel>
     );
   });

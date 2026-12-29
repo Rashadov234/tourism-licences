@@ -42,8 +42,8 @@ opened directly.
 ```
 src/
   App.jsx        Page layout and the state shared between its parts
-  data/          The registry and the map shapes (JSON)
-  constants/     Categories, views and pages: most texts are here
+  data/          All content, as JSON: the registry, map, categories, charts, pages, texts
+  constants/     Lookups built from the JSON in data/
   scenes/        One file per view: where the windows go and what is drawn behind them
   components/    The parts of the page
   hooks/         Filters, stage size and the page route
@@ -64,15 +64,19 @@ The filters are shared, so the same windows are lit in every section.
 
 ## Common changes
 
-| To change…                      | Edit                              |
-| ------------------------------- | --------------------------------- |
-| A title or description of a view | `src/constants/views.js`          |
-| The pages and their banner cards | `src/constants/pages.js`          |
-| Buttons, labels, other interface text, in both languages | `src/i18n.js` |
-| Colours                          | `src/styles/base.css`; window colours in `src/constants/categories.js` |
-| An establishment                 | `src/data/establishments.json`    |
+All content is in `src/data/`, as JSON a CMS can edit. `src/data/README.md` describes every
+file and key.
+
+| To change…                                     | Edit                        |
+| ---------------------------------------------- | --------------------------- |
+| An establishment                               | `src/data/establishments.json` |
+| A category name or a window colour             | `src/data/categories.json`  |
+| A chart's title or description                 | `src/data/views.json`       |
+| The pages and their banner cards               | `src/data/pages.json`       |
+| Buttons, labels, the languages                 | `src/data/site.json`        |
+| Page colours                                   | `src/styles/base.css`       |
 
 Two things are written for exactly today's data. If rows are added or removed, also update:
 
 - `windowPoints` in `lebanonMap.json`, one point per establishment outside Beirut
-- the numbers written in the texts in `src/constants` and `src/components/Hero.jsx`
+- the numbers written in the texts in `src/data` (137, 68, 15…)

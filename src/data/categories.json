@@ -1,0 +1,351 @@
+{
+  "typeGroups": [
+    {
+      "id": "hotel",
+      "label": {
+        "en": "Hotels",
+        "ar": "فنادق"
+      },
+      "shortLabel": {
+        "en": "Hotels",
+        "ar": "فنادق"
+      },
+      "color": "#0c9fc1"
+    },
+    {
+      "id": "pool-chalet",
+      "label": {
+        "en": "Pools and chalets",
+        "ar": "مسابح وشاليهات"
+      },
+      "shortLabel": {
+        "en": "Pools",
+        "ar": "مسابح"
+      },
+      "color": "#1e3a5f"
+    },
+    {
+      "id": "resort",
+      "label": {
+        "en": "Resorts",
+        "ar": "منتجعات"
+      },
+      "shortLabel": {
+        "en": "Resorts",
+        "ar": "منتجعات"
+      },
+      "color": "#f59e0b"
+    },
+    {
+      "id": "other",
+      "label": {
+        "en": "Other",
+        "ar": "أخرى"
+      },
+      "shortLabel": {
+        "en": "Other",
+        "ar": "أخرى"
+      },
+      "color": "#9a89cf"
+    }
+  ],
+  "governorates": [
+    {
+      "id": "mount-lebanon",
+      "label": {
+        "en": "Mount Lebanon",
+        "ar": "جبل لبنان"
+      },
+      "shortLabel": {
+        "en": "Mount Lebanon",
+        "ar": "جبل لبنان"
+      }
+    },
+    {
+      "id": "beirut",
+      "label": {
+        "en": "Beirut",
+        "ar": "بيروت"
+      },
+      "shortLabel": {
+        "en": "Beirut",
+        "ar": "بيروت"
+      }
+    },
+    {
+      "id": "north",
+      "label": {
+        "en": "North Lebanon",
+        "ar": "لبنان الشمالي"
+      },
+      "shortLabel": {
+        "en": "North",
+        "ar": "الشمال"
+      }
+    },
+    {
+      "id": "south",
+      "label": {
+        "en": "South Lebanon",
+        "ar": "لبنان الجنوبي"
+      },
+      "shortLabel": {
+        "en": "South",
+        "ar": "الجنوب"
+      }
+    },
+    {
+      "id": "bekaa",
+      "label": {
+        "en": "Bekaa",
+        "ar": "البقاع"
+      },
+      "shortLabel": {
+        "en": "Bekaa",
+        "ar": "البقاع"
+      }
+    },
+    {
+      "id": "unspecified",
+      "label": {
+        "en": "Not determined",
+        "ar": "غير محدد"
+      },
+      "shortLabel": {
+        "en": "Not determined",
+        "ar": "غير محدد"
+      }
+    }
+  ],
+  "classifications": [
+    {
+      "id": "international",
+      "label": {
+        "en": "International deluxe",
+        "ar": "فئة دولية فاخرة"
+      },
+      "shortLabel": {
+        "en": "Deluxe",
+        "ar": "فاخرة"
+      }
+    },
+    {
+      "id": "5-star",
+      "label": {
+        "en": "5 stars",
+        "ar": "خمس نجوم"
+      },
+      "shortLabel": {
+        "en": "5 stars",
+        "ar": "5 نجوم"
+      }
+    },
+    {
+      "id": "4-star",
+      "label": {
+        "en": "4 stars",
+        "ar": "أربع نجوم"
+      },
+      "shortLabel": {
+        "en": "4 stars",
+        "ar": "4 نجوم"
+      }
+    },
+    {
+      "id": "3-star",
+      "label": {
+        "en": "3 stars",
+        "ar": "ثلاث نجوم"
+      },
+      "shortLabel": {
+        "en": "3 stars",
+        "ar": "3 نجوم"
+      }
+    },
+    {
+      "id": "2-star",
+      "label": {
+        "en": "2 stars",
+        "ar": "نجمتان"
+      },
+      "shortLabel": {
+        "en": "2 stars",
+        "ar": "نجمتان"
+      }
+    },
+    {
+      "id": "1-star",
+      "label": {
+        "en": "1 star",
+        "ar": "نجمة واحدة"
+      },
+      "shortLabel": {
+        "en": "1 star",
+        "ar": "نجمة"
+      }
+    },
+    {
+      "id": "historic",
+      "label": {
+        "en": "Historic hotel",
+        "ar": "فندق تراثي"
+      },
+      "shortLabel": {
+        "en": "Historic",
+        "ar": "تراثي"
+      }
+    },
+    {
+      "id": "unclassified",
+      "label": {
+        "en": "Not classified",
+        "ar": "غير مصنّف"
+      },
+      "shortLabel": {
+        "en": "No class",
+        "ar": "غير مصنّف"
+      }
+    },
+    {
+      "id": "grade-1",
+      "label": {
+        "en": "First grade",
+        "ar": "الدرجة الأولى"
+      },
+      "shortLabel": {
+        "en": "1st grade",
+        "ar": "درجة أولى"
+      }
+    },
+    {
+      "id": "grade-2",
+      "label": {
+        "en": "Second grade",
+        "ar": "الدرجة الثانية"
+      },
+      "shortLabel": {
+        "en": "2nd grade",
+        "ar": "درجة ثانية"
+      }
+    },
+    {
+      "id": "grade-3",
+      "label": {
+        "en": "Third grade",
+        "ar": "الدرجة الثالثة"
+      },
+      "shortLabel": {
+        "en": "3rd grade",
+        "ar": "درجة ثالثة"
+      }
+    },
+    {
+      "id": "grade-4",
+      "label": {
+        "en": "Fourth grade",
+        "ar": "الدرجة الرابعة"
+      },
+      "shortLabel": {
+        "en": "4th grade",
+        "ar": "درجة رابعة"
+      }
+    }
+  ],
+  "legibilityLevels": [
+    {
+      "id": "high",
+      "label": {
+        "en": "High legibility",
+        "ar": "وضوح عالٍ"
+      },
+      "shortLabel": {
+        "en": "High",
+        "ar": "عالٍ"
+      }
+    },
+    {
+      "id": "medium",
+      "label": {
+        "en": "Medium legibility",
+        "ar": "وضوح متوسط"
+      },
+      "shortLabel": {
+        "en": "Medium",
+        "ar": "متوسط"
+      }
+    },
+    {
+      "id": "low",
+      "label": {
+        "en": "Low legibility",
+        "ar": "وضوح منخفض"
+      },
+      "shortLabel": {
+        "en": "Low",
+        "ar": "منخفض"
+      }
+    }
+  ],
+  "establishmentTypes": [
+    {
+      "id": "hotel",
+      "label": {
+        "en": "Hotel",
+        "ar": "فندق"
+      }
+    },
+    {
+      "id": "resort",
+      "label": {
+        "en": "Resort",
+        "ar": "منتجع"
+      }
+    },
+    {
+      "id": "historic-hotel",
+      "label": {
+        "en": "Historic hotel",
+        "ar": "فندق تراثي"
+      }
+    },
+    {
+      "id": "deluxe-hotel",
+      "label": {
+        "en": "Deluxe hotel",
+        "ar": "فندق فاخر"
+      }
+    },
+    {
+      "id": "hostel",
+      "label": {
+        "en": "Hostel",
+        "ar": "نزل شبابي"
+      }
+    },
+    {
+      "id": "ski-school",
+      "label": {
+        "en": "Ski school",
+        "ar": "مدرسة تزلّج"
+      }
+    },
+    {
+      "id": "pool-chalets",
+      "label": {
+        "en": "Pool / chalets",
+        "ar": "مسبح / شاليهات"
+      }
+    },
+    {
+      "id": "restaurant-dance-hall",
+      "label": {
+        "en": "Restaurant & dance hall",
+        "ar": "مطعم وصالة رقص"
+      }
+    }
+  ],
+  "licenceYears": {
+    "first": 2000,
+    "last": 2019
+  }
+}
