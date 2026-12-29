@@ -26,13 +26,6 @@ export const STORIES = [
     view: 'years',
     filters: { year: [2007, 2009] },
   },
-  {
-    title: 'Ten rows hard to read',
-    caption: 'Marks of a paper registry',
-    color: 'var(--red)',
-    view: 'scan',
-    filters: { legibility: ['low'] },
-  },
 ];
 
 /** The key figures listed beside the Reception view. */
@@ -61,11 +54,5 @@ export const KEY_FIGURES = [
     caption: 'five-star, plus 4 deluxe hotels',
     view: 'grades',
     filters: { classification: ['5-star'] },
-  },
-  {
-    value: '10',
-    caption: 'rows hard to read in the original',
-    view: 'scan',
-    filters: { legibility: ['low'] },
   },
 ];

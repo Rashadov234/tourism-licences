@@ -3,7 +3,6 @@ import { mapScene } from './mapScene';
 import { yearsScene } from './yearsScene';
 import { gradesScene } from './gradesScene';
 import { typesScene } from './typesScene';
-import { legibilityScene } from './legibilityScene';
 
 /**
  * One scene per view (same keys as VIEWS in src/constants/views.js).
@@ -20,5 +19,4 @@ export const SCENES = {
   years: yearsScene,
   grades: gradesScene,
   types: typesScene,
-  scan: legibilityScene,
 };

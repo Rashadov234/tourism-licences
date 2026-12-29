@@ -87,6 +87,23 @@
   transform: translateX(-50%);
 }
 
+/* Type chart: colour swatch in each bar's name, share of the total at its end. */
+.type-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: 6px;
+  border-radius: 2px;
+}
+
+.bar-share {
+  position: absolute;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
 .map-district {
   fill: #d9e8ef;
   stroke: #fff;
@@ -135,7 +152,7 @@
   filter: brightness(1.12);
 }
 
-/* Reception and Type: draws the cross of a window frame. */
+/* Reception: draws the cross of a window frame. */
 .stage--framed-windows .window::after {
   content: '';
   position: absolute;
@@ -144,16 +161,6 @@
     linear-gradient(#fff, #fff) center / 1.5px 100% no-repeat,
     linear-gradient(#fff, #fff) 0 42% / 100% 1.5px no-repeat;
   opacity: 0.55;
-}
-
-/* Legibility: broken lines for medium rows, dashed red outlines for low ones. */
-.stage--paper .window--medium:not(.window--off) {
-  background: repeating-linear-gradient(90deg, var(--window-color) 0 7px, #fff 7px 11px);
-}
-
-.stage--paper .window--low {
-  border: 1.5px dashed var(--red-ink);
-  background: #fff;
 }
 
 /* ---------- Lift ---------- */
@@ -247,7 +254,7 @@
   font-size: 12px;
 }
 
-/* The map and the stars, each alone in a section below the tabbed stage. */
+/* The map, the stars and the types, each alone in a section below the tabbed stage. */
 .view-section {
   padding-top: 28px;
   scroll-margin-top: 8px;

@@ -1,4 +1,4 @@
-import { getLabel, GROUPS, LEGIBILITY } from '../constants/categories';
+import { getLabel, GROUPS } from '../constants/categories';
 import { KEY_FIGURES } from '../constants/shortcuts';
 import { VIEWS } from '../constants/views';
 import { TOTAL } from '../utils/establishments';
@@ -59,11 +59,7 @@ function CategoryBars({ dimension, values, filters }) {
             aria-pressed={isSelected}
             onClick={() => filters.toggle(dimension, value)}
           >
-            <span>
-              {dimension === 'legibility'
-                ? LEGIBILITY[value].shortLabel
-                : getLabel(dimension, value)}
-            </span>
+            <span>{getLabel(dimension, value)}</span>
             <span className="category-bar__track">
               <span
                 className="category-bar__fill"

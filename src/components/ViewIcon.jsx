@@ -11,7 +11,6 @@ const ICONS = {
     <path d="m12 3 2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z" />
   ),
   types: <path d="M3 20h18M4 20V7h7v13M14 20v-7h6v7M13 13l4-4 4 4" />,
-  scan: <path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h4" />,
 };
 
 export default function ViewIcon({ view }) {

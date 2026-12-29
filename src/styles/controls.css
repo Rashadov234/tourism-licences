@@ -2,7 +2,8 @@
 
 .view-nav {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 200px));
+  justify-content: center;
   gap: 8px;
   padding-block: 22px 14px;
 }

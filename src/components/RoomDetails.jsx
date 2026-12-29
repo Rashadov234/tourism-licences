@@ -79,9 +79,7 @@ export default function RoomDetails({
         </Fact>
         <Fact label="Address">{address && <ArabicText>{address}</ArabicText>}</Fact>
         <Fact label="Investor">{investor && <ArabicText>{investor}</ArabicText>}</Fact>
-        <Fact label="Legibility">
-          {renderCategoryLink('legibility', LEGIBILITY[legibility].shortLabel)}
-        </Fact>
+        <Fact label="Legibility">{LEGIBILITY[legibility].shortLabel}</Fact>
       </dl>
 
       <div className="room__footer">

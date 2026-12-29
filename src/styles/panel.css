@@ -169,9 +169,18 @@
   font-weight: 600;
 }
 
+/* An odd last figure takes the whole row in the two-column grids. */
+.key-figure:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 940px) {
   .key-figures {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .key-figure:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 
   .category-bars {
@@ -187,6 +196,10 @@
 @media (max-width: 600px) {
   .key-figures {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .key-figure:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .category-bars {

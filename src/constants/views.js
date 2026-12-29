@@ -2,7 +2,6 @@ import {
   CLASSIFICATION_KEYS,
   GOVERNORATE_KEYS,
   GROUP_KEYS,
-  LEGIBILITY_KEYS,
   YEARS,
 } from './categories';
 
@@ -49,29 +48,21 @@ export const VIEWS = {
     name: 'Type',
     title: 'By type',
     description:
-      '113 of the 137 are hotels, counting deluxe and historic ones. The three others are a hostel, a ski school and a restaurant with a dance hall.',
+      'Each square is one licence, stacked five to a column. 113 of the 137 are hotels, counting deluxe and historic ones. The three others are a hostel, a ski school and a restaurant with a dance hall.',
     dimension: 'group',
     values: GROUP_KEYS,
-  },
-  scan: {
-    name: 'Legibility',
-    title: 'How readable was the paper?',
-    description:
-      'The registry came as a scan. Here it is as lines on a page, in the original order. Broken lines were harder to read; dashed red ones barely legible.',
-    dimension: 'legibility',
-    values: LEGIBILITY_KEYS,
   },
 };
 
 export const VIEW_KEYS = Object.keys(VIEWS);
 
 /** Views that have a section of their own on the page, instead of a tab. */
-export const SECTION_VIEW_KEYS = ['map', 'grades'];
+export const SECTION_VIEW_KEYS = ['map', 'grades', 'types'];
 
 /** Views reached through the tabs of the main stage. */
 export const TAB_VIEW_KEYS = VIEW_KEYS.filter((key) => !SECTION_VIEW_KEYS.includes(key));
 
-/** The view that shows a given dimension, e.g. 'year' → 'years'. */
+/** The view that shows a given dimension, e.g. 'year' → 'years', or undefined if none does. */
 export function getViewForDimension(dimension) {
   return VIEW_KEYS.find((key) => VIEWS[key].dimension === dimension);
 }
