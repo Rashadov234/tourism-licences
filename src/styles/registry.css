@@ -10,6 +10,16 @@
   color: var(--muted);
 }
 
+.registry__show-all {
+  margin-inline-start: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-deep);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 .registry__controls {
   display: flex;
   flex-wrap: wrap;

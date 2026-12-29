@@ -3,9 +3,12 @@ import FilterBar from './components/FilterBar';
 import Hero from './components/Hero';
 import Registry from './components/Registry';
 import RoomDialog from './components/RoomDialog';
+import SiteNav from './components/SiteNav';
 import Stage from './components/Stage';
+import { getPageForView, HOME_PATH, PAGES } from './constants/pages';
 import { getViewForDimension, VIEWS } from './constants/views';
 import { useFilters } from './hooks/useFilters';
+import { useRoute } from './hooks/useRoute';
 import { ESTABLISHMENTS, sortEstablishments } from './utils/establishments';
 
 const PAGE_SIZE = 12;
@@ -34,6 +37,7 @@ function ViewSection({ view, sectionRef, filters, liftFloor, onOpenRoom, isPaire
 }
 
 export default function App() {
+  const { route, navigate } = useRoute();
   const filters = useFilters();
   const [sortKey, setSortKey] = useState('oldest');
   const [visibleRows, setVisibleRows] = useState(PAGE_SIZE);
@@ -48,13 +52,19 @@ export default function App() {
     [filters.litEstablishments, sortKey],
   );
 
-  const scrollToView = (view) => sectionRefs.current[view]?.scrollIntoView();
-
-  // The sections are drawn after the page loads, so a link such as #map needs a hand.
+  // On every navigation: go to the section named by the hash, or to the top of the page.
+  // The sections are drawn by React, so the browser cannot find them by itself.
   useEffect(() => {
-    const view = window.location.hash.slice(1);
-    if (Object.hasOwn(VIEWS, view)) sectionRefs.current[view].scrollIntoView();
-  }, []);
+    const section = sectionRefs.current[route.hash];
+    if (section) section.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [route]);
+
+  useEffect(() => {
+    const { title } = PAGES[route.path];
+    document.title =
+      route.path === HOME_PATH ? title : `${title} · ${PAGES[HOME_PATH].title}`;
+  }, [route.path]);
 
   const toggleFilter = (dimension, value) => {
     const isSwitchingOn = !filters.isSelected(dimension, value);
@@ -68,12 +78,12 @@ export default function App() {
     setVisibleRows(PAGE_SIZE);
   };
 
-  /** Switches on only the given filters and scrolls to the view's section. */
+  /** Switches on only the given filters and goes to the view's section, on its page. */
   const openShortcut = ({ view, filters: shortcutFilters }) => {
     filters.replace(shortcutFilters);
     if (shortcutFilters.classification) setLiftFloor(shortcutFilters.classification[0]);
     setVisibleRows(PAGE_SIZE);
-    scrollToView(view);
+    navigate(getPageForView(view), view);
   };
 
   const showRoom = (nextRoom) => {
@@ -117,17 +127,11 @@ export default function App() {
     />
   );
 
-  return (
-    <>
-      <Hero onOpenStory={openShortcut} />
+  const renderPage = () => {
+    if (route.path === '/years') return renderSection('years');
 
-      <main>
-        {renderSection('map')}
-        <div className="container view-pair">
-          {PAIRED_VIEWS.map((view) => renderSection(view, { isPaired: true }))}
-        </div>
-        {renderSection('years')}
-
+    if (route.path === '/registry') {
+      return (
         <Registry
           establishments={sortedEstablishments}
           visibleRows={visibleRows}
@@ -137,8 +141,29 @@ export default function App() {
           onSort={setSortKey}
           onShowMore={() => setVisibleRows((count) => count + SHOW_MORE_STEP)}
           onOpenRoom={openRoom}
+          onShowAll={() => {
+            filters.replace();
+            setVisibleRows(PAGE_SIZE);
+          }}
         />
-      </main>
+      );
+    }
+
+    return (
+      <>
+        <Hero onOpenStory={openShortcut} />
+        {renderSection('map')}
+        <div className="container view-pair">
+          {PAIRED_VIEWS.map((view) => renderSection(view, { isPaired: true }))}
+        </div>
+      </>
+    );
+  };
+
+  return (
+    <>
+      <SiteNav currentPath={route.path} onNavigate={navigate} />
+      <main>{renderPage()}</main>
 
       <RoomDialog
         room={room}

@@ -7,9 +7,36 @@
 
 .top-strip__inner {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
-  min-height: 28px;
+  gap: 4px 16px;
+  min-height: 44px;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-inline-start: -10px;
+}
+
+.top-strip .site-nav__link {
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #ffffffbf;
+  font-size: 14px;
+}
+
+.top-strip .site-nav__link:hover {
+  color: #fff;
+  text-decoration: none;
+  background: #ffffff1a;
+}
+
+.top-strip .site-nav__link[aria-current='page'] {
+  background: #fff;
+  color: var(--navy);
 }
 
 .top-strip a {

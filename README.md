@@ -31,6 +31,10 @@ The page opens at http://localhost:5173.
 
 Or from the terminal, inside this folder: `npx vercel`.
 
+The site has three pages: `/` (overview), `/years` and `/registry`. They are drawn in the
+browser, so `vercel.json` sends every address to `index.html`. On another host, set up the
+same fallback, or `/years` and `/registry` will give a 404 when opened directly.
+
 ## Where things are
 
 ```
@@ -40,7 +44,7 @@ src/
   constants/     Categories, views, story cards and key figures: most texts are here
   scenes/        One file per view: where the windows go and what is drawn behind them
   components/    The parts of the page
-  hooks/         Filters and stage size
+  hooks/         Filters, stage size and the page route
   utils/         Sorting, searching, formatting
   styles/        One CSS file per part of the page; colours are in base.css
 ```
@@ -61,6 +65,7 @@ The filters are shared, so the same windows are lit in every section.
 | To change…                      | Edit                              |
 | ------------------------------- | --------------------------------- |
 | A title or description of a view | `src/constants/views.js`          |
+| The pages and the top menu       | `src/constants/pages.js`          |
 | The cards at the top             | `src/constants/shortcuts.js`      |
 | Colours                          | `src/styles/base.css`; window colours in `src/constants/categories.js` |
 | An establishment                 | `src/data/establishments.json`    |

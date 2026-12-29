@@ -54,18 +54,26 @@ export default function Registry({
   onSort,
   onShowMore,
   onOpenRoom,
+  onShowAll,
 }) {
   const hiddenRows = establishments.length - visibleRows;
-  const summary =
-    establishments.length === TOTAL
+  const isFiltered = establishments.length !== TOTAL;
+  const summary = !isFiltered
       ? `All ${TOTAL} establishments. Click a row to see its details.`
-      : `${establishments.length} of ${TOTAL}, following the lights above.`;
+      : `${establishments.length} of ${TOTAL}, matching your filters and search.`;
 
   return (
     <section className="registry">
       <div className="container">
         <h2 className="section-title">The full registry</h2>
-        <p className="registry__summary">{summary}</p>
+        <p className="registry__summary">
+          {summary}
+          {isFiltered && (
+            <button type="button" className="registry__show-all" onClick={onShowAll}>
+              Show all {TOTAL}
+            </button>
+          )}
+        </p>
 
         <div className="registry__controls">
           <input
@@ -100,9 +108,7 @@ export default function Registry({
             />
           ))}
           {establishments.length === 0 && (
-            <p className="registry__empty">
-              No establishment matches. Turn some lights back on.
-            </p>
+            <p className="registry__empty">No establishment matches your filters and search.</p>
           )}
         </div>
 
