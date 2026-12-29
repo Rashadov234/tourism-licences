@@ -27,7 +27,7 @@ export default function Hero({ onNavigate }) {
             >
               <b className="page-card__title">{title}</b>
               <span className="page-card__caption">{card.caption}</span>
-              <span className="page-card__action">{card.action}</span>
+              <span className="page-card__action">Open page</span>
             </a>
           ))}
         </nav>

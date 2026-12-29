@@ -11,7 +11,6 @@ export const PAGES = {
     views: ['years'],
     card: {
       caption: '15 licences each in 2007 and 2009, the two tallest years',
-      action: 'See the chart',
       color: 'var(--orange)',
     },
   },
@@ -20,7 +19,6 @@ export const PAGES = {
     views: [],
     card: {
       caption: 'All 137 establishments, to search and sort',
-      action: 'Open the registry',
       color: 'var(--purple)',
     },
   },

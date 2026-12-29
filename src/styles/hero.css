@@ -48,18 +48,19 @@
 
 .hero__pages {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
 /* --card-color is set on each card in Hero.jsx. */
+/* One row per page: title and caption on the left, the button on the right. */
 .page-card {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
   overflow: hidden;
-  padding: 18px;
+  padding: 20px 22px;
   border: 1px solid var(--line-strong);
   border-radius: 16px;
   background: #fff;
@@ -88,27 +89,31 @@
 }
 
 .page-card__title {
-  font-size: 18px;
+  grid-column: 1;
+  font-size: 20px;
   font-weight: 800;
   line-height: 1.2;
 }
 
 .page-card__caption {
-  margin: 4px 0 12px;
+  grid-column: 1;
+  margin-top: 6px;
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.4;
 }
 
 .page-card__action {
-  margin-top: auto;
-  padding: 7px 18px;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  padding: 12px 24px;
   border-radius: 99px;
-  background: var(--accent-gradient-deep);
+  background: var(--accent-gradient);
   box-shadow: var(--accent-glow);
   color: #fff;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 @media (max-width: 820px) {
@@ -123,6 +128,11 @@
   }
 
   .page-card__title {
-    font-size: 16.5px;
+    font-size: 17px;
+  }
+
+  .page-card__action {
+    padding: 9px 16px;
+    font-size: 14px;
   }
 }
