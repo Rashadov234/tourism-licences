@@ -13,14 +13,6 @@ import {
  * values     every value of that dimension, in display order
  */
 export const VIEWS = {
-  years: {
-    name: 'Licences by year',
-    title: 'Licences by year',
-    description:
-      'Each column is a year, each square a licence. 2007 and 2009 tie for tallest with 15. 2003 and 2004 had two each.',
-    dimension: 'year',
-    values: YEARS,
-  },
   map: {
     name: 'Where',
     title: 'Where are they?',
@@ -44,6 +36,14 @@ export const VIEWS = {
       'Each square is one licence, stacked five to a column. 113 of the 137 are hotels, counting deluxe and historic ones. The three others are a hostel, a ski school and a restaurant with a dance hall.',
     dimension: 'group',
     values: GROUP_KEYS,
+  },
+  years: {
+    name: 'Licences by year',
+    title: 'Licences by year',
+    description:
+      'Each column is a year, each square a licence. 2007 and 2009 tie for tallest with 15. 2003 and 2004 had two each.',
+    dimension: 'year',
+    values: YEARS,
   },
 };
 

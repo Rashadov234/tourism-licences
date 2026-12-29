@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import AboutData from './components/AboutData';
 import FilterBar from './components/FilterBar';
 import Hero from './components/Hero';
 import Registry from './components/Registry';
 import RoomDialog from './components/RoomDialog';
 import Stage from './components/Stage';
-import { getViewForDimension, VIEW_KEYS, VIEWS } from './constants/views';
+import { getViewForDimension, VIEWS } from './constants/views';
 import { useFilters } from './hooks/useFilters';
 import { ESTABLISHMENTS, sortEstablishments } from './utils/establishments';
 
@@ -123,10 +122,11 @@ export default function App() {
       <Hero onOpenStory={openShortcut} />
 
       <main>
-        {VIEW_KEYS.filter((view) => !PAIRED_VIEWS.includes(view)).map((view) => renderSection(view))}
+        {renderSection('map')}
         <div className="container view-pair">
           {PAIRED_VIEWS.map((view) => renderSection(view, { isPaired: true }))}
         </div>
+        {renderSection('years')}
 
         <Registry
           establishments={sortedEstablishments}
@@ -138,7 +138,6 @@ export default function App() {
           onShowMore={() => setVisibleRows((count) => count + SHOW_MORE_STEP)}
           onOpenRoom={openRoom}
         />
-        <AboutData />
       </main>
 
       <RoomDialog
