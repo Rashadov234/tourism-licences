@@ -246,3 +246,9 @@
   padding: 3px 0;
   font-size: 12px;
 }
+
+/* The map and the stars, each alone in a section below the tabbed stage. */
+.view-section {
+  padding-top: 28px;
+  scroll-margin-top: 8px;
+}

@@ -4,7 +4,8 @@ import { ESTABLISHMENTS } from '../utils/establishments';
 
 const STAGGER_MS = 3;
 
-export const getWindowElementId = (establishmentId) => `window-${establishmentId}`;
+/** Each stage has its own 137 windows, so ids carry the stage's scope. */
+export const getWindowElementId = (scope, establishmentId) => `${scope}-window-${establishmentId}`;
 
 /** Windows leave one after another, starting from the top left of the new scene. */
 function getMoveOrder(positions) {
@@ -35,7 +36,7 @@ function handleArrowKeys(event) {
  * The 137 windows. They are never re-created: only their position changes,
  * and the CSS transition on `.window` turns that into movement.
  */
-function EstablishmentWindows({ positions, isStaggered, litIds, onOpen }) {
+function EstablishmentWindows({ scope, positions, isStaggered, litIds, onOpen }) {
   const moveOrder = useMemo(() => positions && getMoveOrder(positions), [positions]);
 
   return (
@@ -48,7 +49,7 @@ function EstablishmentWindows({ positions, isStaggered, litIds, onOpen }) {
         return (
           <button
             key={id}
-            id={getWindowElementId(id)}
+            id={getWindowElementId(scope, id)}
             type="button"
             className={`window window--${legibility} ${offClass}`}
             style={{
@@ -57,7 +58,7 @@ function EstablishmentWindows({ positions, isStaggered, litIds, onOpen }) {
             }}
             data-establishment-id={id}
             aria-label={nameEn}
-            onClick={(event) => onOpen(establishment, event.currentTarget)}
+            onClick={(event) => onOpen(establishment, event.currentTarget, scope)}
           />
         );
       })}

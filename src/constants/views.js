@@ -65,6 +65,12 @@ export const VIEWS = {
 
 export const VIEW_KEYS = Object.keys(VIEWS);
 
+/** Views that have a section of their own on the page, instead of a tab. */
+export const SECTION_VIEW_KEYS = ['map', 'grades'];
+
+/** Views reached through the tabs of the main stage. */
+export const TAB_VIEW_KEYS = VIEW_KEYS.filter((key) => !SECTION_VIEW_KEYS.includes(key));
+
 /** The view that shows a given dimension, e.g. 'year' → 'years'. */
 export function getViewForDimension(dimension) {
   return VIEW_KEYS.find((key) => VIEWS[key].dimension === dimension);

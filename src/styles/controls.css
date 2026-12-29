@@ -1,8 +1,8 @@
-/* The row of six views, the colour key and the filter chips. */
+/* The row of view tabs, the colour key and the filter chips. */
 
 .view-nav {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   padding-block: 22px 14px;
 }
@@ -111,7 +111,7 @@
 
 @media (max-width: 600px) {
   .view-nav {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4px;
   }
 

@@ -1,10 +1,10 @@
-import { VIEWS, VIEW_KEYS } from '../constants/views';
+import { TAB_VIEW_KEYS, VIEWS } from '../constants/views';
 import ViewIcon from './ViewIcon';
 
 export default function ViewNav({ currentView, onSelect }) {
   return (
     <nav className="view-nav" aria-label="Views">
-      {VIEW_KEYS.map((view) => (
+      {TAB_VIEW_KEYS.map((view) => (
         <button
           key={view}
           type="button"

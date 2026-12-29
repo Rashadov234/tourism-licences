@@ -39,9 +39,10 @@ function swingDoorOpen(door, delay) {
 }
 
 /** A small bounce that shows which window the visitor just left. */
-function bounceWindow(establishmentId) {
+function bounceWindow(scope, establishmentId) {
   if (prefersReducedMotion()) return;
-  const element = document.getElementById(getWindowElementId(establishmentId));
+  const element = document.getElementById(getWindowElementId(scope, establishmentId));
+  if (!element) return;
   const { transform } = element.style;
   element.animate([{ transform: `${transform} scale(2.2)` }, { transform }], {
     duration: 500,
@@ -80,7 +81,7 @@ export default function RoomDialog({ room, onStep, onOpenCategory, onClose }) {
   const close = () => dialogRef.current.close();
 
   const handleClose = () => {
-    bounceWindow(room.establishment.id);
+    bounceWindow(room.scope, room.establishment.id);
     onClose();
   };
 

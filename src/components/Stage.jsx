@@ -13,7 +13,7 @@ import WindowTooltip from './WindowTooltip';
  * On navigation the windows fly to the new scene at once, while the scenery and
  * labels of the old scene fade out and are then replaced (see useSceneryTransition).
  */
-export default function Stage({ navigation, filters, liftFloor, onOpenRoom }) {
+export default function Stage({ scope, navigation, filters, liftFloor, onOpenRoom }) {
   const stageRef = useRef(null);
   const size = useStageSize(stageRef, navigation.id);
   const { sceneryView, isFading } = useSceneryTransition(navigation);
@@ -63,6 +63,7 @@ export default function Stage({ navigation, filters, liftFloor, onOpenRoom }) {
       <Lift layout={navigation.view === 'grades' ? layout : null} floor={liftFloor} />
 
       <EstablishmentWindows
+        scope={scope}
         positions={layout?.positions}
         isStaggered={navigation.id !== size?.navigationId}
         litIds={filters.litIds}
