@@ -12,13 +12,16 @@ import { ESTABLISHMENTS, sortEstablishments } from './utils/establishments';
 const PAGE_SIZE = 12;
 const SHOW_MORE_STEP = 24;
 
+/** Views shown side by side, sharing one row on wide screens. */
+const PAIRED_VIEWS = ['grades', 'types'];
+
 /** One view in a section of its own: heading, colour key and filters, then the stage. */
-function ViewSection({ view, sectionRef, filters, liftFloor, onOpenRoom }) {
+function ViewSection({ view, sectionRef, filters, liftFloor, onOpenRoom, isPaired = false }) {
   return (
     <section
       id={view}
       ref={sectionRef}
-      className="container view-section"
+      className={isPaired ? 'view-section' : 'container view-section'}
       aria-label={VIEWS[view].title}
     >
       <header className="view-section__header">
@@ -101,23 +104,29 @@ export default function App() {
   // Scene labels and filter chips toggle filters through this object.
   const filterControls = { ...filters, toggle: toggleFilter };
 
+  const renderSection = (view, { isPaired = false } = {}) => (
+    <ViewSection
+      key={view}
+      view={view}
+      sectionRef={(element) => {
+        sectionRefs.current[view] = element;
+      }}
+      filters={filterControls}
+      liftFloor={liftFloor}
+      onOpenRoom={openRoom}
+      isPaired={isPaired}
+    />
+  );
+
   return (
     <>
       <Hero onOpenStory={openShortcut} />
 
       <main>
-        {VIEW_KEYS.map((view) => (
-          <ViewSection
-            key={view}
-            view={view}
-            sectionRef={(element) => {
-              sectionRefs.current[view] = element;
-            }}
-            filters={filterControls}
-            liftFloor={liftFloor}
-            onOpenRoom={openRoom}
-          />
-        ))}
+        {VIEW_KEYS.filter((view) => !PAIRED_VIEWS.includes(view)).map((view) => renderSection(view))}
+        <div className="container view-pair">
+          {PAIRED_VIEWS.map((view) => renderSection(view, { isPaired: true }))}
+        </div>
 
         <Registry
           establishments={sortedEstablishments}
