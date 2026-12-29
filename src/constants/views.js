@@ -29,10 +29,10 @@ export const VIEWS = {
     values: GOVERNORATE_KEYS,
   },
   years: {
-    name: 'When',
-    title: 'Licences year by year',
+    name: 'Licences by year',
+    title: 'Licences by year',
     description:
-      'Each tower is a year, each floor a licence. 2007 and 2009 tie for tallest with 15. 2003 and 2004 had two each.',
+      'Each column is a year, each square a licence. 2007 and 2009 tie for tallest with 15. 2003 and 2004 had two each.',
     dimension: 'year',
     values: YEARS,
   },

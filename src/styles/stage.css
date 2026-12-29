@@ -78,7 +78,7 @@
   color: #fff;
 }
 
-.tower-count {
+.column-count {
   position: absolute;
   color: var(--navy);
   font-size: 14px;
@@ -243,7 +243,7 @@
     font-size: 13px;
   }
 
-  .tower-count {
+  .column-count {
     font-size: 13px;
   }
 }
