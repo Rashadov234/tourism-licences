@@ -13,12 +13,17 @@ const MAX_CELL = 26;
 const SQUARE = 0.8;
 
 const TOP = 28;
+/** Below this stage width a name column leaves the squares too small: names go above the bars. */
+const NAMES_ABOVE_WIDTH = 450;
 const AXIS_SPACE = 56;
 
 function computeLayout({ width, height }) {
   const compact = isCompact(width);
-  const plotLeft = compact ? 14 : 205;
-  const plotRight = width - (compact ? 52 : 70);
+  // Names sit in a column on the left, as on the classification chart, except on phones.
+  const namesAbove = width < NAMES_ABOVE_WIDTH;
+  const nameColumn = compact ? 96 : 170;
+  const plotLeft = namesAbove ? 14 : nameColumn;
+  const plotRight = width - (compact ? 44 : 70);
 
   const bars = GROUP_KEYS.map((group) => ({
     group,
@@ -32,9 +37,8 @@ function computeLayout({ width, height }) {
   const axisMax = Math.ceil(longest / GRID_STEP) * GRID_STEP;
   const maxColumns = axisMax / CELLS_HIGH;
 
-  // On small stages each name sits above its bar, which needs a taller gap.
-  const barGap = compact ? 44 : 30;
-  const firstNameSpace = compact ? barGap * 0.6 : 0;
+  const barGap = namesAbove ? 44 : 30;
+  const firstNameSpace = namesAbove ? 26 : 0;
   const plotHeight = height - TOP - AXIS_SPACE - firstNameSpace;
   const cell = Math.min(
     MAX_CELL,
@@ -70,11 +74,12 @@ function computeLayout({ width, height }) {
     width,
     height,
     compact,
+    namesAbove,
     plotLeft,
     barHeight,
     bars: placedBars,
     ticks,
-    plotTop: top - (compact ? firstNameSpace : 10),
+    plotTop: top - (namesAbove ? firstNameSpace : 10),
     plotBottom: top + chartHeight + 10,
     positions,
   };
@@ -126,25 +131,27 @@ function Scenery({ layout }) {
 }
 
 function Labels({ layout, filters }) {
-  const { compact, plotLeft, barHeight, bars } = layout;
+  const { compact, namesAbove, plotLeft, barHeight, bars } = layout;
 
-  return bars.map(({ group, y, count, end }) => (
-    <div key={group}>
-      <SceneLabel
-        dimension="group"
-        value={group}
-        x={compact ? plotLeft - 4 : 10}
-        y={compact ? y - 30 : y + barHeight / 2 - 13}
-        filters={filters}
-      >
-        <span className="type-swatch" style={{ background: GROUPS[group].color }} />
-        {GROUPS[group].label}
-      </SceneLabel>
-      <p className="bar-share" style={{ left: end + 8, top: y + barHeight / 2 - 11 }}>
-        {Math.round((count / TOTAL) * 100)}%
-      </p>
-    </div>
-  ));
+  return bars.map(({ group, y, count, end }) => {
+    const { label, mobileLabel } = GROUPS[group];
+    return (
+      <div key={group}>
+        <SceneLabel
+          dimension="group"
+          value={group}
+          x={namesAbove ? plotLeft - 4 : 2}
+          y={namesAbove ? y - 30 : y + barHeight / 2 - (compact ? 11 : 13)}
+          filters={filters}
+        >
+          {compact ? mobileLabel : label}
+        </SceneLabel>
+        <p className="bar-share" style={{ left: end + 8, top: y + barHeight / 2 - 11 }}>
+          {Math.round((count / TOTAL) * 100)}%
+        </p>
+      </div>
+    );
+  });
 }
 
 export const typesScene = { computeLayout, Scenery, Labels };

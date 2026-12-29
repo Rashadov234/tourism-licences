@@ -71,15 +71,7 @@
   transform: translateX(-50%);
 }
 
-/* Type chart: colour swatch in each bar's name, share of the total at its end. */
-.type-swatch {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-inline-end: 6px;
-  border-radius: 2px;
-}
-
+/* Type chart: each bar's share of the total, at its end. */
 .bar-share {
   position: absolute;
   color: var(--muted);

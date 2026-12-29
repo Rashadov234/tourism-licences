@@ -4,12 +4,15 @@
  * (see src/data/establishments.json).
  */
 
-/** Type groups. The colour is used for the windows in every scene. */
+/**
+ * Type groups. The colour is used for the windows in every scene.
+ * `mobileLabel` is the short name used on the type chart when it is narrow.
+ */
 export const GROUPS = {
-  hotel: { label: 'Hotels', color: '#0c9fc1' },
-  'pool-chalet': { label: 'Pools and chalets', color: '#1e3a5f' },
-  resort: { label: 'Resorts', color: '#f59e0b' },
-  other: { label: 'Other', color: '#9a89cf' },
+  hotel: { label: 'Hotels', mobileLabel: 'Hotels', color: '#0c9fc1' },
+  'pool-chalet': { label: 'Pools and chalets', mobileLabel: 'Pools', color: '#1e3a5f' },
+  resort: { label: 'Resorts', mobileLabel: 'Resorts', color: '#f59e0b' },
+  other: { label: 'Other', mobileLabel: 'Other', color: '#9a89cf' },
 };
 
 /** `mobileLabel` is the short name used on the map on small screens. */
