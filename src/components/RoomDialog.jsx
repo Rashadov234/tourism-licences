@@ -1,13 +1,9 @@
 import { useLayoutEffect, useRef } from 'react';
-import { GROUPS } from '../constants/categories';
 import { prefersReducedMotion } from '../utils/motion';
 import { getWindowElementId } from './EstablishmentWindows';
 import RoomDetails from './RoomDetails';
 
 const GROW_MS = 480;
-const DOOR_DELAY_AFTER_GROW_MS = 560;
-const DOOR_DELAY_MS = 180;
-const DOOR_SWING_MS = 850;
 
 /** Grows the dialog out of the element that was clicked. */
 function growFrom(originElement, dialog) {
@@ -26,18 +22,6 @@ function growFrom(originElement, dialog) {
   );
 }
 
-function swingDoorOpen(door, delay) {
-  door.style.visibility = '';
-  const animation = door.animate(
-    [{ transform: 'rotateY(0)' }, { transform: 'rotateY(-112deg)' }],
-    { duration: DOOR_SWING_MS, delay, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'both' },
-  );
-  animation.onfinish = () => {
-    door.style.visibility = 'hidden';
-  };
-  return animation;
-}
-
 /** A small bounce that shows which window the visitor just left. */
 function bounceWindow(scope, establishmentId) {
   if (prefersReducedMotion()) return;
@@ -50,32 +34,24 @@ function bounceWindow(scope, establishmentId) {
   });
 }
 
-/** Opens as a closed door that swings away to show the establishment's details. */
+/** The establishment's details, grown out of the window that was clicked. */
 export default function RoomDialog({ room, onStep, onOpenCategory, onClose }) {
   const dialogRef = useRef(null);
-  const doorRef = useRef(null);
   const contentRef = useRef(null);
 
-  // Runs for every room, including "Previous" and "Next door".
+  // Runs for every room, including "Previous" and "Next".
   useLayoutEffect(() => {
     if (!room) return undefined;
     const dialog = dialogRef.current;
-    const door = doorRef.current;
 
     if (!dialog.open) dialog.showModal();
     contentRef.current.scrollTop = 0;
 
-    if (prefersReducedMotion()) {
-      door.style.visibility = 'hidden';
-      return undefined;
-    }
-
     const { originElement } = room;
-    const animations = [
-      originElement && growFrom(originElement, dialog),
-      swingDoorOpen(door, originElement ? DOOR_DELAY_AFTER_GROW_MS : DOOR_DELAY_MS),
-    ];
-    return () => animations.forEach((animation) => animation?.cancel());
+    if (prefersReducedMotion() || !originElement) return undefined;
+
+    const animation = growFrom(originElement, dialog);
+    return () => animation.cancel();
   }, [room]);
 
   const close = () => dialogRef.current.close();
@@ -106,29 +82,19 @@ export default function RoomDialog({ room, onStep, onOpenCategory, onClose }) {
       onClose={handleClose}
     >
       {establishment && (
-        <>
-          <div ref={contentRef} className="room__content">
-            <RoomDetails
-              establishment={establishment}
-              position={room.neighbours.indexOf(establishment) + 1}
-              total={room.neighbours.length}
-              onStep={onStep}
-              onClose={close}
-              onOpenCategory={(dimension, value) => {
-                close();
-                onOpenCategory(dimension, value);
-              }}
-            />
-          </div>
-          <div
-            ref={doorRef}
-            className="room__door"
-            style={{ backgroundColor: GROUPS[establishment.group].color }}
-          >
-            <b className="room__door-number">{establishment.licenceNumber || '?'}</b>
-            <span className="room__door-name">{establishment.nameEn}</span>
-          </div>
-        </>
+        <div ref={contentRef} className="room__content">
+          <RoomDetails
+            establishment={establishment}
+            position={room.neighbours.indexOf(establishment) + 1}
+            total={room.neighbours.length}
+            onStep={onStep}
+            onClose={close}
+            onOpenCategory={(dimension, value) => {
+              close();
+              onOpenCategory(dimension, value);
+            }}
+          />
+        </div>
       )}
     </dialog>
   );

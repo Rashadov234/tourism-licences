@@ -81,7 +81,7 @@ export default function App() {
 
   // `scope` is the view whose stage holds the window; the registry passes none.
   const openRoom = (establishment, originElement, scope = null) => {
-    // "Next door" walks through the lit windows, or all of them from an unlit one.
+    // "Next" walks through the lit windows, or all of them from an unlit one.
     const isLit = filters.litIds.has(establishment.id);
     const neighbours = isLit ? sortedEstablishments : ESTABLISHMENTS;
     showRoom({ establishment, neighbours, originElement, scope });

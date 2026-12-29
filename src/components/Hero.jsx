@@ -17,7 +17,7 @@ export default function Hero({ onOpenStory }) {
             <h1 className="hero__title">137 tourism licences. Half are in Mount Lebanon</h1>
             <p className="hero__intro">
               Every window below is one establishment in the Ministry of Tourism’s registry, 2000 to
-              2019. Each section below arranges them another way. Click a window and its door opens.
+              2019. Each section below arranges them another way. Click a window to see its details.
             </p>
           </div>
 

@@ -90,7 +90,7 @@ export default function RoomDetails({
           {position} of {total}
         </span>
         <button type="button" className="pill" onClick={() => onStep(1)}>
-          Next door →
+          Next →
         </button>
       </div>
     </>

@@ -45,7 +45,7 @@ export default function Registry({
   const hiddenRows = establishments.length - visibleRows;
   const summary =
     establishments.length === TOTAL
-      ? `All ${TOTAL} establishments. Click a row to open its door.`
+      ? `All ${TOTAL} establishments. Click a row to see its details.`
       : `${establishments.length} of ${TOTAL}, following the lights above.`;
 
   return (
