@@ -8,13 +8,7 @@ export default function Hero({ onNavigate }) {
   return (
     <header className="hero">
       <div className="container hero__inner">
-        <div>
-          <h1 className="hero__title">137 tourism licences. Half are in Mount Lebanon</h1>
-          <p className="hero__intro">
-            Every window below is one establishment in the Ministry of Tourism’s registry, 2000 to
-            2019. Each section below arranges them another way. Click a window to see its details.
-          </p>
-        </div>
+        <h1 className="hero__title">137 tourism licences. Half are in Mount Lebanon</h1>
 
         <nav className="hero__pages" aria-label="More pages">
           {SUBPAGES.map(([path, { title, card }]) => (
